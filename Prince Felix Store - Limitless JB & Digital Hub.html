@@ -1,0 +1,2979 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRINCE FELIX | Limitless JB Akun, Top Up, Suntik Sosmed & Nokos</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Orbitron', 'Chakra Petch', 'sans-serif'],
+                        tech: ['Chakra Petch', 'sans-serif'],
+                    },
+                    colors: {
+                        void: {
+                            950: '#060913',
+                            900: '#0b1121',
+                            800: '#111a30',
+                            700: '#1a2744',
+                        },
+                        limitless: {
+                            cyan: '#00d4ff',
+                            sky: '#38bdf8',
+                            purple: '#a855f7',
+                            hollow: '#7e22ce',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #060913; }
+        ::-webkit-scrollbar-thumb { background: #1a2744; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00d4ff; }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(11, 17, 33, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(56, 189, 248, 0.14);
+        }
+        .glass-card-hover {
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card-hover:hover {
+            border-color: rgba(0, 212, 255, 0.45);
+            box-shadow: 0 0 28px -8px rgba(0, 212, 255, 0.28), 0 0 18px -8px rgba(168, 85, 247, 0.22);
+            transform: translateY(-3px);
+        }
+
+        /* Text Glows */
+        .text-glow-cyan {
+            text-shadow: 0 0 22px rgba(0, 212, 255, 0.55), 0 0 42px rgba(56, 189, 248, 0.25);
+        }
+        .text-glow-purple {
+            text-shadow: 0 0 22px rgba(168, 85, 247, 0.6);
+        }
+        .box-glow-limitless {
+            box-shadow: 0 0 35px -8px rgba(0, 212, 255, 0.35), 0 0 45px -10px rgba(168, 85, 247, 0.35);
+        }
+
+        /* Infinite Void Subtle Grid */
+        .void-grid {
+            background-size: 46px 46px;
+            background-image:
+                linear-gradient(to right, rgba(0, 212, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(168, 85, 247, 0.035) 1px, transparent 1px);
+        }
+
+        /* Gojo Aura Spin Animation */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes spinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.55; transform: scale(1); }
+            50% { opacity: 0.9; transform: scale(1.04); }
+        }
+        .animate-spin-slow { animation: spinSlow 24s linear infinite; }
+        .animate-spin-reverse { animation: spinReverse 18s linear infinite; }
+        .animate-pulse-glow { animation: pulseGlow 4s ease-in-out infinite; }
+
+        /* Hide scrollbars on horizontal pill rows */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Modal entrance */
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.94) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-modal { animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        /* Toast slide */
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-toast { animation: toastIn 0.22s ease-out forwards; }
+
+        /* Admin badge pulse */
+        .admin-only { display: none; }
+        body.is-admin .admin-only { display: inline-flex; }
+        body.is-admin .admin-only-block { display: block; }
+        body.is-admin .admin-only-flex { display: flex; }
+        .admin-only-block, .admin-only-flex { display: none; }
+
+        /* Line clamp */
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-void-950 text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-limitless-cyan selection:text-void-950">
+
+    <!-- Animated Particle / Limitless Energy Orbs Background -->
+    <canvas id="voidCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-75"></canvas>
+
+    <!-- Admin Mode Top Toolbar (Visible only when Admin is logged in) -->
+    <div id="adminToolbar" class="admin-only-flex fixed bottom-4 left-1/2 -translate-x-1/2 z-[90] w-[94%] max-w-4xl items-center justify-between gap-2 px-4 py-2.5 rounded-2xl bg-void-900/95 border border-limitless-purple/60 backdrop-blur-xl shadow-2xl shadow-limitless-purple/30">
+        <div class="flex items-center gap-2.5 min-w-0">
+            <span class="relative flex h-3 w-3 shrink-0">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-limitless-cyan opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-limitless-cyan"></span>
+            </span>
+            <div class="truncate">
+                <p class="font-display text-xs sm:text-sm font-bold text-white tracking-wide truncate">MODE ADMIN AKTIF</p>
+                <p class="text-[10px] text-limitless-sky hidden sm:block">Semua perubahan otomatis tersimpan di browser ini</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+            <button onclick="openDpManagerModal()" class="relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-xs font-semibold text-amber-300 transition-colors">
+                <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i>
+                <span>Daftar DP</span>
+                <span id="adminDpAlertBadge" class="hidden absolute -top-2 -right-2 min-w-[20px] h-5 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow-lg animate-pulse">0</span>
+            </button>
+            <button onclick="openFinanceModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-xs font-semibold text-emerald-300 transition-colors">
+                <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
+                <span class="hidden sm:inline">Keuangan</span>
+            </button>
+            <button onclick="openAdminSettingsModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-void-800 hover:bg-void-700 border border-limitless-cyan/30 text-xs font-semibold text-limitless-cyan transition-colors">
+                <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+                <span class="hidden sm:inline">Pengaturan</span>
+            </button>
+            <button onclick="logoutAdmin()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-white border border-rose-500/40 text-xs font-semibold transition-colors">
+                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                <span>Keluar</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-void-950/80 backdrop-blur-xl border-b border-limitless-cyan/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="#hero" class="flex items-center gap-2.5 group shrink-0">
+                    <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-limitless-cyan via-blue-600 to-limitless-purple flex items-center justify-center shadow-lg shadow-limitless-cyan/30 group-hover:scale-105 transition-transform">
+                        <i data-lucide="infinity" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div class="leading-none">
+                        <span class="font-display font-extrabold text-lg sm:text-xl tracking-wider text-white block">
+                            PRINCE <span class="text-transparent bg-clip-text bg-gradient-to-r from-limitless-cyan to-limitless-purple">FELIX</span>
+                        </span>
+                        <span class="text-[10px] font-tech tracking-widest text-limitless-sky/80 uppercase">Infinite Void Store</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-5 text-xs xl:text-sm font-medium text-slate-300">
+                    <a href="#katalog" class="hover:text-limitless-cyan transition-colors">Katalog Akun</a>
+                    <a href="#dp-rules" class="hover:text-limitless-cyan transition-colors">Rules DP</a>
+                    <a href="#layanan" class="hover:text-limitless-cyan transition-colors">Layanan</a>
+                    <a href="#partner" class="hover:text-limitless-cyan transition-colors">Partner Resmi</a>
+                    <a href="#ripper" class="hover:text-rose-400 transition-colors flex items-center gap-1">
+                        <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-rose-400"></i> Ripper
+                    </a>
+                    <a href="#testimoni" class="hover:text-limitless-cyan transition-colors">Testimoni</a>
+                    <a href="#payment" class="hover:text-limitless-cyan transition-colors">Payment</a>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="adminLoginBtn" onclick="openAdminLoginModal()" title="Login Admin"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-void-900 hover:bg-void-800 border border-limitless-purple/30 text-slate-300 hover:text-limitless-purple text-xs font-semibold transition-all">
+                        <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline" id="adminBtnLabel">Admin</span>
+                    </button>
+                    <a href="#payment" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-limitless-cyan to-blue-600 hover:opacity-90 text-void-950 font-bold text-xs shadow-lg shadow-limitless-cyan/25 transition-all">
+                        <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+                        QRIS
+                    </a>
+                    <button id="mobileMenuBtn" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-xl bg-void-900 border border-limitless-cyan/20 text-slate-200 hover:text-limitless-cyan transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5" id="mobileMenuIcon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-void-900/95 backdrop-blur-xl border-b border-limitless-cyan/20 px-4 py-4 space-y-1.5">
+            <a href="#katalog" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-void-800 hover:text-limitless-cyan">Katalog Akun</a>
+            <a href="#dp-rules" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-void-800 hover:text-limitless-cyan">Rules & Kalkulator DP</a>
+            <a href="#layanan" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-void-800 hover:text-limitless-cyan">Suntik Sosmed, Top Up & Nokos</a>
+            <a href="#partner" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-void-800 hover:text-limitless-cyan">Partner & Kontak Resmi</a>
+            <a href="#ripper" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-rose-300 hover:bg-rose-500/10">Blacklist & Lapor Ripper</a>
+            <a href="#testimoni" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-void-800 hover:text-limitless-cyan">Testimoni</a>
+            <a href="#payment" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-void-800 hover:text-limitless-cyan">Payment & QRIS</a>
+            <a href="#sosmed" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-void-800 hover:text-limitless-cyan">Sosial Media Resmi</a>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main class="relative z-10">
+
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 void-grid overflow-hidden">
+            <!-- Energy Blobs -->
+            <div class="absolute top-12 -left-24 w-80 h-80 bg-limitless-cyan/20 rounded-full blur-[130px] pointer-events-none"></div>
+            <div class="absolute bottom-0 -right-24 w-80 h-80 bg-limitless-purple/25 rounded-full blur-[130px] pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+                    <!-- Left Copy -->
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-void-900/90 border border-limitless-cyan/35 text-xs font-tech tracking-wider text-limitless-cyan uppercase mb-5 shadow-inner">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-limitless-cyan opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-limitless-cyan"></span>
+                            </span>
+                            無限 — Infinite Void • Throughout Heaven &amp; Earth
+                        </div>
+
+                        <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.1]">
+                            PRINCE <span class="text-transparent bg-clip-text bg-gradient-to-r from-limitless-cyan via-sky-300 to-limitless-purple text-glow-cyan">FELIX</span>
+                        </h1>
+                        <p class="mt-4 font-tech text-base sm:text-xl text-slate-300 max-w-2xl mx-auto lg:mx-0">
+                            Trusted JB Akun Transparan, Top Up All Game, Suntik Sosmed, Nokos & Anti-Ripper Hub.
+                        </p>
+                        <p class="mt-2.5 text-sm text-slate-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                            Tempat transaksi digital aman berstandar <span class="text-limitless-sky font-semibold">Limitless</span>. Dilengkapi daftar partner resmi anti-clone, sistem DP jelas, dan menu pelaporan ripper/musang.
+                        </p>
+
+                        <!-- Hero CTA Buttons -->
+                        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                            <a href="#katalog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-limitless-cyan to-blue-600 text-void-950 font-bold text-sm shadow-lg shadow-limitless-cyan/30 hover:scale-[1.02] active:scale-95 transition-all">
+                                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                                Lihat Katalog
+                            </a>
+                            <a href="#ripper" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-semibold text-sm transition-all">
+                                <i data-lucide="shield-alert" class="w-4 h-4"></i>
+                                Lapor Ripper
+                            </a>
+                            <a href="#payment" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl glass-card hover:border-limitless-purple/50 text-slate-100 font-semibold text-sm transition-all">
+                                <i data-lucide="qr-code" class="w-4 h-4 text-limitless-purple"></i>
+                                Payment & QRIS
+                            </a>
+                        </div>
+
+                        <!-- Quick Stats -->
+                        <div class="mt-10 grid grid-cols-3 gap-3 max-w-lg mx-auto lg:mx-0">
+                            <div class="glass-card rounded-2xl p-3.5 text-center">
+                                <p id="statReady" class="font-display font-extrabold text-xl sm:text-2xl text-limitless-cyan">0</p>
+                                <p class="text-[11px] text-slate-400 font-medium mt-0.5">Ready Stock</p>
+                            </div>
+                            <div class="glass-card rounded-2xl p-3.5 text-center">
+                                <p id="statPartners" class="font-display font-extrabold text-xl sm:text-2xl text-limitless-purple">0</p>
+                                <p class="text-[11px] text-slate-400 font-medium mt-0.5">Partner Resmi</p>
+                            </div>
+                            <div class="glass-card rounded-2xl p-3.5 text-center">
+                                <p id="statRippers" class="font-display font-extrabold text-xl sm:text-2xl text-rose-400">0</p>
+                                <p class="text-[11px] text-slate-400 font-medium mt-0.5">Blacklist Alert</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Geometric Gojo "Six Eyes / Limitless Hollow Purple" SVG Motif -->
+                    <div class="lg:col-span-5 flex items-center justify-center">
+                        <div class="relative w-72 h-72 sm:w-88 sm:h-88 flex items-center justify-center">
+                            <!-- Outer Glow Aura -->
+                            <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-limitless-cyan/25 via-transparent to-limitless-purple/30 blur-2xl animate-pulse-glow"></div>
+
+                            <!-- Subtle Gojo Blindfold & Hair Silhouette Accent (tipis-tipis) -->
+                            <svg viewBox="0 0 360 360" class="w-full h-full absolute inset-0 z-0 opacity-[0.14] pointer-events-none">
+                                <defs>
+                                    <linearGradient id="gojoSilGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#e0f2fe" />
+                                        <stop offset="55%" stop-color="#38bdf8" />
+                                        <stop offset="100%" stop-color="#a855f7" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Stylized Spiky White Hair Crown -->
+                                <path d="M95,155 L78,108 L112,126 L124,72 L154,112 L180,58 L208,110 L238,76 L248,128 L282,112 L265,158 Z" fill="url(#gojoSilGrad)" opacity="0.55" />
+                                <!-- Head / Jaw Contour -->
+                                <path d="M108,158 Q108,248 180,278 Q252,248 252,158 Z" fill="none" stroke="url(#gojoSilGrad)" stroke-width="2" opacity="0.45" />
+                                <!-- Minimalist Blindfold Band -->
+                                <path d="M96,154 Q180,140 264,154 L260,192 Q180,178 100,192 Z" fill="#060913" stroke="#00d4ff" stroke-width="1.2" opacity="0.85" />
+                                <!-- Faint Glowing Six Eyes Peeking Through -->
+                                <ellipse cx="146" cy="171" rx="14" ry="5" fill="#00d4ff" opacity="0.6" />
+                                <ellipse cx="214" cy="171" rx="14" ry="5" fill="#00d4ff" opacity="0.6" />
+                                <circle cx="146" cy="171" r="3" fill="#e0f2fe" opacity="0.9" />
+                                <circle cx="214" cy="171" r="3" fill="#e0f2fe" opacity="0.9" />
+                            </svg>
+
+                            <svg viewBox="0 0 360 360" class="w-full h-full relative z-10 drop-shadow-[0_0_25px_rgba(0,212,255,0.4)]">
+                                <defs>
+                                    <radialGradient id="eyeGrad" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#e0f2fe" />
+                                        <stop offset="28%" stop-color="#00d4ff" />
+                                        <stop offset="65%" stop-color="#1d4ed8" />
+                                        <stop offset="100%" stop-color="#060913" />
+                                    </radialGradient>
+                                    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#00d4ff" />
+                                        <stop offset="50%" stop-color="#38bdf8" />
+                                        <stop offset="100%" stop-color="#a855f7" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Outer Sacred Ring -->
+                                <g class="animate-spin-slow" style="transform-origin: 180px 180px;">
+                                    <circle cx="180" cy="180" r="158" fill="none" stroke="url(#ringGrad)" stroke-width="1.5" stroke-dasharray="14 8 4 8" opacity="0.7" />
+                                    <circle cx="180" cy="180" r="142" fill="none" stroke="#a855f7" stroke-width="1" stroke-dasharray="3 9" opacity="0.6" />
+                                    <circle cx="180" cy="22" r="5" fill="#00d4ff" />
+                                    <circle cx="180" cy="338" r="5" fill="#a855f7" />
+                                    <circle cx="22" cy="180" r="4" fill="#38bdf8" />
+                                    <circle cx="338" cy="180" r="4" fill="#a855f7" />
+                                </g>
+                                <!-- Inner Reverse Ring (Cursed Technique Red/Blue fusion vibe) -->
+                                <g class="animate-spin-reverse" style="transform-origin: 180px 180px;">
+                                    <polygon points="180,48 294,246 66,246" fill="none" stroke="#00d4ff" stroke-width="1" opacity="0.35" />
+                                    <polygon points="180,312 66,114 294,114" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.35" />
+                                    <circle cx="180" cy="180" r="112" fill="none" stroke="url(#ringGrad)" stroke-width="2" opacity="0.85" />
+                                </g>
+                                <!-- Six Eyes Core -->
+                                <circle cx="180" cy="180" r="82" fill="url(#eyeGrad)" />
+                                <!-- Iris Lines -->
+                                <g stroke="#e0f2fe" stroke-width="0.8" opacity="0.45">
+                                    <line x1="180" y1="104" x2="180" y2="145" />
+                                    <line x1="180" y1="215" x2="180" y2="256" />
+                                    <line x1="104" y1="180" x2="145" y2="180" />
+                                    <line x1="215" y1="180" x2="256" y2="180" />
+                                    <line x1="126" y1="126" x2="155" y2="155" />
+                                    <line x1="205" y1="205" x2="234" y2="234" />
+                                    <line x1="234" y1="126" x2="205" y2="155" />
+                                    <line x1="155" y1="205" x2="126" y2="234" />
+                                </g>
+                                <!-- Void Pupil -->
+                                <circle cx="180" cy="180" r="32" fill="#060913" stroke="#38bdf8" stroke-width="1.5" />
+                                <circle cx="180" cy="180" r="16" fill="#00d4ff" opacity="0.18" />
+                                <!-- Light Reflection -->
+                                <ellipse cx="164" cy="154" rx="10" ry="6" fill="#ffffff" opacity="0.85" transform="rotate(-25 164 154)" />
+                                <circle cx="198" cy="202" r="4" fill="#c084fc" opacity="0.8" />
+                            </svg>
+                            <!-- Floating Tag -->
+                            <div class="absolute bottom-2 px-4 py-1 rounded-full bg-void-900/90 border border-limitless-purple/50 text-[11px] font-display tracking-widest text-purple-200 uppercase shadow-lg">
+                                ∞ Six Eyes Verified
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. KATALOG AKUN (JB AKUN TRANSPARAN) -->
+        <section id="katalog" class="py-16 sm:py-24 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="font-tech text-xs sm:text-sm font-bold tracking-widest text-limitless-cyan uppercase">JB Akun Transparan</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mt-1">Katalog Stok Akun</h2>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="openAccountModal()" class="admin-only items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-limitless-purple to-limitless-cyan text-void-950 font-bold text-xs sm:text-sm shadow-lg hover:opacity-95 transition-all">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            Tambah Akun
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="glass-card rounded-2xl p-4 sm:p-5 mb-8 space-y-4">
+                    <div class="flex flex-col md:flex-row gap-3">
+                        <div class="relative flex-1">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="accountSearch" placeholder="Cari nama akun, kategori, spek, atau deskripsi..."
+                                class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-void-950 border border-limitless-cyan/20 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-limitless-cyan transition-colors">
+                        </div>
+                        <div class="flex gap-2 overflow-x-auto no-scrollbar" id="statusFilters">
+                            <!-- Status buttons via JS -->
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2 border-t border-white/5" id="categoryFilters">
+                        <!-- Dynamic category pills via JS -->
+                    </div>
+                </div>
+
+                <!-- Accounts Grid -->
+                <div id="accountsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <div id="accountsEmpty" class="hidden glass-card rounded-2xl py-16 px-4 text-center">
+                    <i data-lucide="package-search" class="w-12 h-12 text-slate-600 mx-auto mb-3"></i>
+                    <p class="font-display font-bold text-white">Stok Tidak Ditemukan</p>
+                    <p class="text-sm text-slate-400 mt-1">Coba ubah kata kunci atau filter kategori/status.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. RULES & SISTEM DP AKUN -->
+        <section id="dp-rules" class="py-16 sm:py-24 bg-void-900/50 border-y border-limitless-cyan/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Rules Text -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="flex items-center justify-between gap-4">
+                            <div>
+                                <span class="font-tech text-xs sm:text-sm font-bold tracking-widest text-amber-400 uppercase">Booking Aman</span>
+                                <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">Rules & Sistem DP Akun</h2>
+                            </div>
+                            <button onclick="openDpRuleModal()" class="admin-only items-center gap-1.5 px-3 py-2 rounded-xl bg-void-800 hover:bg-void-700 border border-amber-400/40 text-amber-300 text-xs font-semibold">
+                                <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit Fee
+                            </button>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-6 space-y-4 border-amber-500/25">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-xl bg-limitless-cyan/15 text-limitless-cyan flex items-center justify-center shrink-0">
+                                    <i data-lucide="bookmark-check" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-white text-sm sm:text-base">1. Fungsi DP (Booking Akun)</h3>
+                                    <p class="text-sm text-slate-400 mt-0.5 leading-relaxed">
+                                        Pembayaran DP digunakan untuk mengamankan akun agar status berubah menjadi <span class="text-amber-300 font-semibold">BOOKED (DP)</span> dan tidak dijual kepada pembeli lain.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="clock" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-white text-sm sm:text-base">2. Batas Waktu Pelunasan Maksimal 7 Hari (1 Minggu)</h3>
+                                    <p class="text-sm text-slate-400 mt-0.5 leading-relaxed">
+                                        Pelunasan sisa harga akun wajib diselesaikan paling lama <span class="text-white font-semibold">7 hari (1 minggu)</span> terhitung sejak tanggal DP dibayarkan.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-white text-sm sm:text-base">3. Ketentuan Lewat Batas Waktu / Batal</h3>
+                                    <p class="text-sm text-slate-400 mt-0.5 leading-relaxed">
+                                        Jika lewat dari 1 minggu belum dilunasi, transaksi dianggap <span class="text-rose-300 font-semibold">BATAL</span>. Uang DP akan <span class="text-white font-semibold">dikembalikan namun dikenakan fee/potongan admin sebesar <span id="dpFeeLabel" class="text-amber-300 font-bold">20%</span></span> dari nominal DP.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive DP Calculator -->
+                    <div class="lg:col-span-5">
+                        <div class="glass-card rounded-2xl p-6 box-glow-limitless">
+                            <div class="flex items-center gap-2.5 mb-5">
+                                <div class="w-9 h-9 rounded-xl bg-limitless-purple/20 text-limitless-purple flex items-center justify-center">
+                                    <i data-lucide="calculator" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-base text-white">Kalkulator DP Akun</h3>
+                                    <p class="text-xs text-slate-400">Simulasi pelunasan & potongan batal</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Harga Akun (Rp)</label>
+                                    <input type="number" id="calcPrice" value="500000" min="0" step="10000"
+                                        class="w-full px-4 py-2.5 rounded-xl bg-void-950 border border-limitless-cyan/25 text-white text-sm font-semibold focus:outline-none focus:border-limitless-cyan">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nominal DP Dibayar (Rp)</label>
+                                    <input type="number" id="calcDp" value="150000" min="0" step="10000"
+                                        class="w-full px-4 py-2.5 rounded-xl bg-void-950 border border-limitless-cyan/25 text-white text-sm font-semibold focus:outline-none focus:border-limitless-cyan">
+                                </div>
+
+                                <div class="p-4 rounded-xl bg-void-950 border border-white/10 space-y-2.5 text-sm">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">Sisa Pelunasan (7 Hari):</span>
+                                        <span id="calcRemaining" class="font-bold text-limitless-cyan">Rp 350.000</span>
+                                    </div>
+                                    <div class="flex items-center justify-between border-t border-white/5 pt-2.5">
+                                        <span class="text-slate-400">Potongan Admin (<span id="calcFeePct">20</span>% dari DP):</span>
+                                        <span id="calcFeeAmt" class="font-bold text-rose-400">Rp 30.000</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">Uang DP Kembali (jika batal):</span>
+                                        <span id="calcRefund" class="font-bold text-emerald-400">Rp 120.000</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LAYANAN DIGITAL LENGKAP (TABS) -->
+        <section id="layanan" class="py-16 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="font-tech text-xs sm:text-sm font-bold tracking-widest text-limitless-purple uppercase">All-in-One Digital Hub</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mt-1">Layanan Digital Lengkap</h2>
+                    </div>
+                    <button onclick="openServiceModal()" class="admin-only items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-limitless-purple to-limitless-cyan text-void-950 font-bold text-xs sm:text-sm shadow-lg">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        Tambah Layanan
+                    </button>
+                </div>
+
+                <!-- Service Tabs -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6" id="serviceTabs">
+                    <button onclick="setServiceTab('sosmed')" data-tab="sosmed" class="service-tab-btn px-5 py-3 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-2">
+                        <i data-lucide="trending-up" class="w-4 h-4"></i> Suntik Sosmed
+                    </button>
+                    <button onclick="setServiceTab('topup')" data-tab="topup" class="service-tab-btn px-5 py-3 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-2">
+                        <i data-lucide="zap" class="w-4 h-4"></i> Top Up All Game & Pulsa
+                    </button>
+                    <button onclick="setServiceTab('nokos')" data-tab="nokos" class="service-tab-btn px-5 py-3 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-2">
+                        <i data-lucide="smartphone" class="w-4 h-4"></i> Nokos (Nomor Kosong)
+                    </button>
+                </div>
+
+                <!-- Service Items Grid -->
+                <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. KONTAK PERSON / PARTNER RESMI (ANTI-CLONE) -->
+        <section id="partner" class="py-16 sm:py-24 bg-void-900/50 border-y border-limitless-cyan/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                    <div>
+                        <span class="font-tech text-xs sm:text-sm font-bold tracking-widest text-emerald-400 uppercase">Anti-Clone Awareness</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mt-1">Partner & Kontak Resmi</h2>
+                    </div>
+                    <button onclick="openPartnerModal()" class="admin-only items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 text-void-950 font-bold text-xs sm:text-sm shadow-lg">
+                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+                        Tambah Partner
+                    </button>
+                </div>
+
+                <!-- Warning Banner -->
+                <div class="flex items-start gap-3.5 p-4 sm:p-5 rounded-2xl bg-amber-500/10 border border-amber-500/35 mb-8">
+                    <i data-lucide="shield-alert" class="w-6 h-6 text-amber-400 shrink-0 mt-0.5"></i>
+                    <div>
+                        <p class="font-bold text-amber-300 text-sm sm:text-base">WASPADA AKUN CLONE / PENIPUAN!</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-0.5 leading-relaxed">
+                            Hanya bertransaksi dengan kontak resmi yang tertera di bawah ini. Di luar nomor/kontak berikut bukan bagian dari <strong>PRINCE FELIX STORE</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Partners Grid -->
+                <div id="partnersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PENGADUAN RIPPER / MUSANG & DAFTAR BLACKLIST -->
+        <section id="ripper" class="py-16 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="font-tech text-xs sm:text-sm font-bold tracking-widest text-rose-400 uppercase">Community Protection</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mt-1">Blacklist & Lapor Ripper</h2>
+                    <p class="text-sm text-slate-400 mt-2">
+                        Cek nomor/rekening sebelum bertransaksi, atau laporkan pelaku penipuan/musang beserta bukti agar komunitas tetap waspada.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Sub-section A: Public Blacklist -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                                <i data-lucide="skull" class="w-5 h-5 text-rose-400"></i>
+                                Daftar Ripper / Penipu
+                            </h3>
+                            <div class="relative sm:w-64">
+                                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                <input type="text" id="ripperSearch" placeholder="Cari nama / no WA / rek..."
+                                    class="w-full pl-10 pr-3 py-2 rounded-xl bg-void-900 border border-rose-500/25 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-rose-400">
+                            </div>
+                        </div>
+
+                        <div id="rippersList" class="space-y-4">
+                            <!-- Rendered via JS -->
+                        </div>
+
+                        <div id="rippersEmpty" class="hidden glass-card rounded-2xl p-10 text-center">
+                            <p class="text-sm text-slate-400">Tidak ada data ripper yang cocok dengan pencarian.</p>
+                        </div>
+                    </div>
+
+                    <!-- Sub-section B: Form Pengaduan Ripper (PUBLIC) -->
+                    <div class="lg:col-span-5">
+                        <div class="glass-card rounded-2xl p-6 border-rose-500/30">
+                            <div class="flex items-center gap-2.5 mb-5">
+                                <div class="w-9 h-9 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center">
+                                    <i data-lucide="file-warning" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-base text-white">Form Pengaduan Ripper</h3>
+                                    <p class="text-xs text-slate-400">Terbuka untuk umum • Kirim bukti valid</p>
+                                </div>
+                            </div>
+
+                            <form id="ripperForm" class="space-y-3.5">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Pelapor *</label>
+                                        <input type="text" id="repName" required placeholder="Nama / Inisial"
+                                            class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white focus:outline-none focus:border-rose-400">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-300 mb-1">Kontak Pelapor *</label>
+                                        <input type="text" id="repContact" required placeholder="No WA / IG"
+                                            class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white focus:outline-none focus:border-rose-400">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-300 mb-1">Nama / Alias Ripper *</label>
+                                    <input type="text" id="ripperAlias" required placeholder="Contoh: Budi Store / @budi_jb"
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white focus:outline-none focus:border-rose-400">
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-300 mb-1">No WA / Rek / E-wallet Pelaku *</label>
+                                        <input type="text" id="ripperNumber" required placeholder="08xx / DANA / BCA"
+                                            class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white focus:outline-none focus:border-rose-400">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-300 mb-1">Nominal Kerugian (Rp)</label>
+                                        <input type="number" id="ripperLoss" min="0" placeholder="150000"
+                                            class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white focus:outline-none focus:border-rose-400">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-300 mb-1">Kronologi Singkat *</label>
+                                    <textarea id="ripperChrono" required rows="3" placeholder="Jelaskan singkat bagaimana kejadian penipuan terjadi..."
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white focus:outline-none focus:border-rose-400"></textarea>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-300 mb-1">Bukti Screenshot (Upload atau Paste Link)</label>
+                                    <input type="file" id="ripperFile" accept="image/*"
+                                        class="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-void-800 file:text-limitless-cyan hover:file:bg-void-700 cursor-pointer mb-2">
+                                    <input type="url" id="ripperProofUrl" placeholder="Atau paste URL gambar bukti (https://...)"
+                                        class="w-full px-3.5 py-2 rounded-xl bg-void-950 border border-white/10 text-xs text-white focus:outline-none focus:border-rose-400">
+                                </div>
+
+                                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                                    <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-500 hover:to-rose-400 text-white font-bold text-sm shadow-lg shadow-rose-500/25 transition-all">
+                                        <i data-lucide="send" class="w-4 h-4"></i>
+                                        Kirim Laporan
+                                    </button>
+                                </div>
+                                <p class="text-[11px] text-slate-500 text-center">
+                                    Laporan baru akan berstatus <em>Menunggu Verifikasi Admin</em> sebelum ditampilkan sebagai Terverifikasi.
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. TESTIMONI TRANSAKSI -->
+        <section id="testimoni" class="py-16 sm:py-24 bg-void-900/50 border-y border-limitless-cyan/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="font-tech text-xs sm:text-sm font-bold tracking-widest text-limitless-cyan uppercase">Trusted Feedback</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mt-1">Testimoni Transaksi</h2>
+                    </div>
+                    <button onclick="openTestiModal()" class="admin-only items-center gap-2 px-4 py-2.5 rounded-xl bg-limitless-cyan text-void-950 font-bold text-xs sm:text-sm shadow-lg">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        Tambah Testimoni
+                    </button>
+                </div>
+
+                <div id="testiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. MENU PAYMENT & QRIS -->
+        <section id="payment" class="py-16 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="font-tech text-xs sm:text-sm font-bold tracking-widest text-limitless-purple uppercase">Pembayaran Resmi</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mt-1">Payment & QRIS</h2>
+                    </div>
+                    <button onclick="openPaymentModal()" class="admin-only items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-limitless-purple to-limitless-cyan text-void-950 font-bold text-xs sm:text-sm shadow-lg">
+                        <i data-lucide="edit-3" class="w-4 h-4"></i>
+                        Edit Payment & QRIS
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- QRIS Card -->
+                    <div class="lg:col-span-5">
+                        <div class="glass-card rounded-3xl p-6 text-center box-glow-limitless">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-limitless-cyan/15 text-limitless-cyan text-xs font-bold mb-4">
+                                <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> QRIS ALL PAYMENT
+                            </span>
+                            <div class="bg-white rounded-2xl p-4 max-w-[260px] mx-auto shadow-xl">
+                                <img id="qrisImageDisplay" src="" alt="QRIS Prince Felix" class="w-full h-auto rounded-lg object-contain">
+                            </div>
+                            <p id="qrisOwnerName" class="font-display font-bold text-white text-sm mt-4 tracking-wider">PRINCE FELIX STORE</p>
+                            <p class="text-xs text-slate-400 mt-1">Scan menggunakan Dana, OVO, GoPay, ShopeePay, atau M-Banking</p>
+                        </div>
+                    </div>
+
+                    <!-- E-Wallets & Banks -->
+                    <div class="lg:col-span-7 space-y-3" id="paymentList">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. SOSIAL MEDIA RESMI -->
+        <section id="sosmed" class="py-16 sm:py-24 bg-void-900/50 border-y border-limitless-cyan/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="font-tech text-xs sm:text-sm font-bold tracking-widest text-limitless-cyan uppercase">Official Channels</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mt-1">Sosial Media Resmi</h2>
+                    </div>
+                    <!-- Right Action -->
+                    <div class="text-right hidden sm:block">
+                        <span class="text-[10px] font-tech tracking-[0.25em] text-limitless-purple/60 uppercase block mb-2">無限 • Limitless</span>
+                        <button onclick="openSocialModal()" class="admin-only items-center gap-2 px-4 py-2.5 rounded-xl bg-void-800 hover:bg-void-700 border border-limitless-cyan/40 text-limitless-cyan font-bold text-xs sm:text-sm">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            Tambah Sosmed
+                        </button>
+                    </div>
+                </div>
+                <div class="sm:hidden mb-4">
+                    <button onclick="openSocialModal()" class="admin-only items-center gap-2 px-4 py-2.5 rounded-xl bg-void-800 hover:bg-void-700 border border-limitless-cyan/40 text-limitless-cyan font-bold text-xs">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        Tambah Sosmed
+                    </button>
+                </div>
+
+                <div id="socialGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-void-950 border-t border-white/10 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="infinity" class="w-5 h-5 text-limitless-cyan"></i>
+                <span class="font-display font-bold text-white tracking-wider">PRINCE FELIX STORE</span>
+            </div>
+            <p>&copy; 2026 Prince Felix Store. All rights reserved.</p>
+            <button onclick="openAdminLoginModal()" class="inline-flex items-center gap-1.5 text-slate-500 hover:text-limitless-purple transition-colors">
+                <i data-lucide="shield" class="w-3.5 h-3.5"></i> Panel Admin
+            </button>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed top-20 right-4 z-[120] space-y-2 pointer-events-none"></div>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl w-full max-w-sm p-6 border-limitless-purple/40 animate-modal">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                    <i data-lucide="lock" class="w-5 h-5 text-limitless-purple"></i> Admin Access
+                </h3>
+                <button onclick="closeModal('adminLoginModal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="adminLoginForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Masukkan PIN / Password Admin</label>
+                    <input type="password" id="adminPinInput" required placeholder="••••••"
+                        class="w-full px-4 py-3 rounded-xl bg-void-950 border border-limitless-purple/30 text-white text-center font-display tracking-widest focus:outline-none focus:border-limitless-cyan">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-limitless-purple to-limitless-cyan text-void-950 font-bold text-sm hover:opacity-95">
+                    Masuk Mode Admin
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Settings Modal (Change PIN, Export/Import, Reset) -->
+    <div id="adminSettingsModal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl w-full max-w-md p-6 border-limitless-cyan/40 animate-modal space-y-5">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg text-white">Pengaturan Admin</h3>
+                <button onclick="closeModal('adminSettingsModal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <!-- Change PIN -->
+            <form id="changePinForm" class="space-y-2.5 p-4 rounded-2xl bg-void-950 border border-white/10">
+                <label class="block text-xs font-bold text-limitless-cyan uppercase tracking-wider">Ganti PIN Admin</label>
+                <div class="flex gap-2">
+                    <input type="text" id="newPinInput" required minlength="4" placeholder="PIN baru (min. 4 karakter)"
+                        class="flex-1 px-3 py-2 rounded-xl bg-void-900 border border-white/10 text-sm text-white focus:outline-none focus:border-limitless-cyan">
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-limitless-cyan text-void-950 font-bold text-xs">Simpan</button>
+                </div>
+            </form>
+
+            <!-- Backup / Restore -->
+            <div class="space-y-2.5 p-4 rounded-2xl bg-void-950 border border-white/10">
+                <p class="text-xs font-bold text-limitless-purple uppercase tracking-wider">Backup & Restore Data (JSON)</p>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="exportData()" class="py-2.5 px-3 rounded-xl bg-void-800 hover:bg-void-700 border border-white/10 text-xs font-semibold text-white flex items-center justify-center gap-1.5">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i> Export JSON
+                    </button>
+                    <label class="py-2.5 px-3 rounded-xl bg-void-800 hover:bg-void-700 border border-white/10 text-xs font-semibold text-white flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import JSON
+                        <input type="file" id="importJsonInput" accept=".json" class="hidden">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Reset Data -->
+            <button onclick="resetAllData()" class="w-full py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-300 hover:text-white border border-rose-500/30 text-xs font-bold transition-colors">
+                Reset Semua Data ke Default
+            </button>
+        </div>
+    </div>
+
+    <!-- Account Add/Edit Modal -->
+    <div id="accountModal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl w-full max-w-lg p-6 border-limitless-cyan/40 animate-modal max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="accountModalTitle" class="font-display font-bold text-lg text-white">Tambah Akun</h3>
+                <button onclick="closeModal('accountModal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="accountForm" class="space-y-3.5">
+                <input type="hidden" id="accId">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Nama / Judul Akun *</label>
+                    <input type="text" id="accTitle" required placeholder="Contoh: MLBB Mythic Glory 320 Skin"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white focus:outline-none focus:border-limitless-cyan">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Kategori *</label>
+                        <input type="text" id="accCategory" required placeholder="Game / Sosmed / App"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white focus:outline-none focus:border-limitless-cyan">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Harga (Rp) *</label>
+                        <input type="number" id="accPrice" required min="0" placeholder="250000"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white focus:outline-none focus:border-limitless-cyan">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Status Akun</label>
+                    <select id="accStatus" class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white focus:outline-none focus:border-limitless-cyan">
+                        <option value="READY">READY</option>
+                        <option value="BOOKED (DP)">BOOKED (DP)</option>
+                        <option value="SOLD">SOLD</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Deskripsi Tambahan (Transparan: spek, minus, log, bind)</label>
+                    <textarea id="accDesc" rows="3" placeholder="Tulis spesifikasi lengkap dan minus secara jujur..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white focus:outline-none focus:border-limitless-cyan"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Gambar Banner Akun (URL atau Upload Opsional)</label>
+                    <input type="file" id="accImageFile" accept="image/*" class="w-full text-xs text-slate-400 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-void-800 file:text-limitless-cyan mb-2">
+                    <input type="url" id="accImageUrl" placeholder="Atau URL gambar (https://...)"
+                        class="w-full px-3.5 py-2 rounded-xl bg-void-950 border border-white/10 text-xs text-white focus:outline-none focus:border-limitless-cyan">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-limitless-cyan to-blue-600 text-void-950 font-bold text-sm">
+                    Simpan Akun
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- DP Rule Fee Modal -->
+    <div id="dpRuleModal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl w-full max-w-sm p-6 border-amber-400/40 animate-modal">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display font-bold text-lg text-white">Edit Fee Batal DP</h3>
+                <button onclick="closeModal('dpRuleModal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="dpRuleForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Persentase Potongan Admin (%)</label>
+                    <input type="number" id="dpFeeInput" required min="0" max="100" class="w-full px-4 py-2.5 rounded-xl bg-void-950 border border-white/10 text-white text-sm">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-400 text-void-950 font-bold text-sm">Simpan Fee</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Service Add/Edit Modal -->
+    <div id="serviceModal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl w-full max-w-md p-6 border-limitless-purple/40 animate-modal">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="serviceModalTitle" class="font-display font-bold text-lg text-white">Tambah Layanan</h3>
+                <button onclick="closeModal('serviceModal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="serviceForm" class="space-y-3.5">
+                <input type="hidden" id="srvId">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Kategori Layanan</label>
+                    <select id="srvCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white">
+                        <option value="sosmed">Suntik Sosmed / Kebutuhan Sosmed</option>
+                        <option value="topup">Top Up All Game & Voucher Pulsa</option>
+                        <option value="nokos">Nokos (Nomor Kosong)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Item *</label>
+                    <input type="text" id="srvName" required placeholder="Contoh: 1000 Followers IG Indo"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Harga (Rp) *</label>
+                    <input type="number" id="srvPrice" required min="0" placeholder="15000"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Deskripsi Singkat</label>
+                    <input type="text" id="srvDesc" placeholder="Proses cepat, garansi 30 hari..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-limitless-purple to-limitless-cyan text-void-950 font-bold text-sm">
+                    Simpan Layanan
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Partner Add/Edit Modal -->
+    <div id="partnerModal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl w-full max-w-md p-6 border-emerald-500/40 animate-modal">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="partnerModalTitle" class="font-display font-bold text-lg text-white">Tambah Partner Resmi</h3>
+                <button onclick="closeModal('partnerModal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="partnerForm" class="space-y-3.5">
+                <input type="hidden" id="prtId">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Partner / Admin *</label>
+                    <input type="text" id="prtName" required class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Role / Jabatan *</label>
+                    <input type="text" id="prtRole" required placeholder="Owner / Admin JB / Partner Rekber" class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Nomor WA (format 628xxx) *</label>
+                    <input type="text" id="prtWa" required placeholder="6281234567890" class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 text-void-950 font-bold text-sm">Simpan Partner</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Testimonial Add/Edit Modal -->
+    <div id="testiModal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl w-full max-w-md p-6 border-limitless-cyan/40 animate-modal">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="testiModalTitle" class="font-display font-bold text-lg text-white">Tambah Testimoni</h3>
+                <button onclick="closeModal('testiModal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="testiForm" class="space-y-3.5">
+                <input type="hidden" id="tstId">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Nama / Inisial Pembeli *</label>
+                        <input type="text" id="tstName" required class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Rating (1-5)</label>
+                        <select id="tstRating" class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white">
+                            <option value="5">5 Bintang</option>
+                            <option value="4">4 Bintang</option>
+                            <option value="3">3 Bintang</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Jenis Transaksi *</label>
+                    <input type="text" id="tstTx" required placeholder="Beli Akun MLBB / Nokos WA" class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Komentar *</label>
+                    <textarea id="tstComment" required rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-limitless-cyan text-void-950 font-bold text-sm">Simpan Testimoni</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment & QRIS Edit Modal -->
+    <div id="paymentModal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl w-full max-w-md p-6 border-limitless-purple/40 animate-modal max-h-[92vh] overflow-y-auto space-y-5">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg text-white">Edit Payment & QRIS</h3>
+                <button onclick="closeModal('paymentModal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <!-- QRIS Settings -->
+            <div class="space-y-3 p-4 rounded-2xl bg-void-950 border border-white/10">
+                <p class="text-xs font-bold text-limitless-cyan uppercase tracking-wider">Pengaturan QRIS</p>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Merchant QRIS</label>
+                    <input type="text" id="qrisNameInput" placeholder="PRINCE FELIX STORE" class="w-full px-3.5 py-2 rounded-xl bg-void-900 border border-white/10 text-sm text-white focus:outline-none focus:border-limitless-cyan">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Upload Gambar QRIS Baru (Opsional)</label>
+                    <input type="file" id="qrisFileInput" accept="image/*" class="w-full text-xs text-slate-400 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-void-800 file:text-limitless-cyan cursor-pointer">
+            <!-- Add / Edit Bank / E-wallet -->
+            <form id="addPaymentForm" class="space-y-3 p-4 rounded-2xl bg-void-950 border border-white/10">
+                <p id="payFormTitle" class="text-xs font-bold text-limitless-purple uppercase tracking-wider">Tambah E-Wallet / Rekening</p>
+                <input type="hidden" id="payEditId">
+                <input type="text" id="payProvider" required placeholder="Nama Bank / E-Wallet (cth: DANA, BCA)" class="w-full px-3.5 py-2 rounded-xl bg-void-900 border border-white/10 text-sm text-white focus:outline-none focus:border-limitless-purple">
+                <input type="text" id="payNumber" required placeholder="Nomor Rekening / E-Wallet" class="w-full px-3.5 py-2 rounded-xl bg-void-900 border border-white/10 text-sm text-white focus:outline-none focus:border-limitless-purple">
+                <input type="text" id="payHolder" required placeholder="Atas Nama" class="w-full px-3.5 py-2 rounded-xl bg-void-900 border border-white/10 text-sm text-white focus:outline-none focus:border-limitless-purple">
+                <div class="flex gap-2">
+                    <button type="submit" id="paySubmitBtn" class="flex-1 py-2.5 rounded-xl bg-limitless-purple text-white font-bold text-xs">Tambah Metode</button>
+                    <button type="button" id="payCancelEditBtn" onclick="resetPaymentForm()" class="hidden px-4 py-2.5 rounded-xl bg-void-800 hover:bg-void-700 text-slate-300 font-bold text-xs">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Social Media Add/Edit Modal (Per-Item Individual Edit) -->
+    <div id="socialModal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl w-full max-w-md p-6 border-limitless-cyan/40 animate-modal max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="socialModalTitle" class="font-display font-bold text-lg text-white">Tambah Sosial Media</h3>
+                <button onclick="closeModal('socialModal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="socialForm" class="space-y-3.5">
+                <input type="hidden" id="socId">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Tipe Platform</label>
+                    <select id="socType" class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white focus:outline-none focus:border-limitless-cyan">
+                        <option value="Instagram">Instagram</option>
+                        <option value="TikTok">TikTok</option>
+                        <option value="Saluran WhatsApp">Saluran WhatsApp</option>
+                        <option value="Grup WhatsApp">Grup WhatsApp</option>
+                        <option value="YouTube">YouTube</option>
+                        <option value="Telegram">Telegram</option>
+                        <option value="Discord">Discord</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Tampilan *</label>
+                    <input type="text" id="socName" required placeholder="Contoh: Instagram Resmi Prince Felix" class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white focus:outline-none focus:border-limitless-cyan">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Username / Handle *</label>
+                    <input type="text" id="socHandle" required placeholder="@princefelix.store" class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white focus:outline-none focus:border-limitless-cyan">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Link URL Lengkap *</label>
+                    <input type="text" id="socUrl" required placeholder="https://instagram.com/princefelix.store" class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white focus:outline-none focus:border-limitless-cyan">
+                    <p class="text-[10px] text-slate-500 mt-1">Otomatis ditambahkan <code class="text-limitless-cyan">https://</code> jika belum ada.</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Label / Deskripsi Singkat (opsional)</label>
+                    <input type="text" id="socDesc" placeholder="Update stok harian & promo kilat" class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white focus:outline-none focus:border-limitless-cyan">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Warna Badge / Ikon</label>
+                    <select id="socColor" class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white focus:outline-none focus:border-limitless-cyan">
+                        <option value="cyan">Cyan (Limitless Blue)</option>
+                        <option value="purple">Purple (Hollow Purple)</option>
+                        <option value="pink">Pink / Magenta (Instagram)</option>
+                        <option value="emerald">Emerald Green (WhatsApp)</option>
+                        <option value="rose">Red / Rose (YouTube)</option>
+                        <option value="sky">Sky Blue (Telegram)</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-limitless-cyan to-blue-600 text-void-950 font-bold text-sm">Simpan Sosial Media</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Evidence Preview Modal -->
+    <div id="proofModal" class="fixed inset-0 z-[120] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm" onclick="closeModal('proofModal')">
+        <div class="relative max-w-2xl w-full glass-card rounded-3xl p-4 animate-modal" onclick="event.stopPropagation()">
+            <button onclick="closeModal('proofModal')" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-rose-500 text-white flex items-center justify-center shadow-lg">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <img id="proofModalImg" src="" alt="Bukti Ripper" class="w-full max-h-[75vh] object-contain rounded-2xl bg-void-950">
+        </div>
+    </div>
+
+    <!-- Public DP Submission Modal -->
+    <div id="dpSubmitModal" class="fixed inset-0 z-[115] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl w-full max-w-lg p-5 sm:p-6 border-amber-400/40 animate-modal max-h-[92vh] overflow-y-auto space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                        <i data-lucide="bookmark-check" class="w-5 h-5 text-amber-400"></i> Ajukan DP Akun
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Booking aman maksimal 7 hari (1 minggu)</p>
+                </div>
+                <button onclick="closeModal('dpSubmitModal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <!-- Selected Account Info -->
+            <div class="p-3.5 rounded-2xl bg-void-950 border border-limitless-cyan/25">
+                <p class="text-[10px] font-bold text-limitless-cyan uppercase tracking-wider">Akun yang Di-Booking</p>
+                <p id="dpSubAccTitle" class="font-bold text-white text-sm mt-0.5">-</p>
+                <p id="dpSubAccPrice" class="font-display font-extrabold text-limitless-cyan text-base mt-0.5">Rp 0</p>
+            </div>
+
+            <form id="dpSubmitForm" class="space-y-3.5">
+                <input type="hidden" id="dpSubAccId">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Pembeli *</label>
+                        <input type="text" id="dpSubName" required placeholder="Nama lengkap / panggilan"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">No. WhatsApp *</label>
+                        <input type="text" id="dpSubWa" required placeholder="0812xxxxxxxx"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-400">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nominal DP (Rp) *</label>
+                    <div class="flex flex-wrap gap-1.5 mb-2">
+                        <button type="button" onclick="setDpQuickPct(20)" class="px-2.5 py-1 rounded-lg bg-void-800 hover:bg-amber-500/20 border border-white/10 text-[11px] font-semibold text-amber-300">20%</button>
+                        <button type="button" onclick="setDpQuickPct(30)" class="px-2.5 py-1 rounded-lg bg-void-800 hover:bg-amber-500/20 border border-white/10 text-[11px] font-semibold text-amber-300">30%</button>
+                        <button type="button" onclick="setDpQuickPct(50)" class="px-2.5 py-1 rounded-lg bg-void-800 hover:bg-amber-500/20 border border-white/10 text-[11px] font-semibold text-amber-300">50%</button>
+                    </div>
+                    <input type="number" id="dpSubAmount" required min="1000" step="1000"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-void-950 border border-amber-400/30 text-sm text-white font-semibold focus:outline-none focus:border-amber-400">
+                </div>
+
+                <!-- Summary -->
+                <div class="p-3.5 rounded-2xl bg-void-950/90 border border-white/10 space-y-1.5 text-xs">
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Total Harga Akun:</span>
+                        <span id="dpSubTotalView" class="font-bold text-white">Rp 0</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Nominal DP:</span>
+                        <span id="dpSubAmountView" class="font-bold text-amber-300">Rp 0</span>
+                    </div>
+                    <div class="flex justify-between border-t border-white/5 pt-1.5">
+                        <span class="text-slate-400">Sisa Pelunasan (Maks 7 Hari):</span>
+                        <span id="dpSubRemainView" class="font-bold text-limitless-cyan">Rp 0</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Jatuh Tempo (H+7):</span>
+                        <span id="dpSubDueView" class="font-semibold text-emerald-400">-</span>
+                    </div>
+                </div>
+
+                <!-- Payment Instruction -->
+                <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2 text-xs">
+                    <p class="font-bold text-amber-300 flex items-center gap-1.5">
+                        <i data-lucide="info" class="w-4 h-4 shrink-0"></i> Instruksi Pembayaran & Rules
+                    </p>
+                    <p class="text-slate-300 leading-relaxed">
+                        Setelah mengirim format, silakan lanjut payment ke <strong>QRIS / Rekening Resmi</strong> dan <strong>wajib kirim bukti transfer</strong> ke WA Admin. Pelunasan maks. 7 hari, jika lewat/batal uang DP dikembalikan dipotong fee <strong id="dpSubFeeLabel">20%</strong>.
+                    </p>
+                    <a href="#payment" onclick="closeModal('dpSubmitModal')" class="inline-flex items-center gap-1 text-limitless-cyan hover:underline font-semibold">
+                        <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Lihat QRIS & Rekening Resmi
+                    </a>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:opacity-95 text-void-950 font-bold text-sm flex items-center justify-center gap-2 shadow-lg">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    Kirim Format DP & Lanjut ke WA Admin
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin DP Manager Modal (Daftar DP & Peringatan Jatuh Tempo) -->
+    <div id="dpManagerModal" class="fixed inset-0 z-[115] hidden items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl w-full max-w-4xl p-5 sm:p-6 border-amber-400/40 animate-modal max-h-[92vh] overflow-y-auto space-y-5">
+            <div class="flex items-center justify-between gap-3">
+                <div>
+                    <h3 class="font-display font-bold text-lg sm:text-xl text-white flex items-center gap-2">
+                        <i data-lucide="calendar-clock" class="w-5 h-5 text-amber-400"></i> Daftar Pembeli DP & Jatuh Tempo
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Pantau pelunasan maksimal 7 hari & konfirmasi transaksi</p>
+                </div>
+                <button onclick="closeModal('dpManagerModal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <!-- Warning Banner for Overdue / Almost Due -->
+            <div id="dpOverdueBanner" class="hidden p-4 rounded-2xl bg-rose-500/15 border border-rose-500/40 flex items-start gap-3">
+                <i data-lucide="alert-triangle" class="w-5 h-5 text-rose-400 shrink-0 mt-0.5 animate-pulse"></i>
+                <div class="text-xs sm:text-sm">
+                    <p class="font-bold text-rose-300">PERINGATAN JATUH TEMPO!</p>
+                    <p id="dpOverdueBannerText" class="text-slate-200 mt-0.5"></p>
+                </div>
+            </div>
+
+            <!-- Manual Status Helper Note -->
+            <div class="p-3.5 rounded-2xl bg-limitless-cyan/10 border border-limitless-cyan/25 flex items-start gap-2.5 text-xs text-slate-300">
+                <i data-lucide="info" class="w-4 h-4 text-limitless-cyan shrink-0 mt-0.5"></i>
+                <p><strong>Catatan Penting:</strong> Pengajuan DP, Konfirmasi, Lunas, maupun Refund <strong>tidak mengubah status akun secara otomatis</strong>. Silakan ubah status akun (<strong>READY / BOOKED (DP) / SOLD</strong>) secara manual langsung di Katalog Akun setelah Anda memverifikasi transfer.</p>
+            </div>
+
+            <!-- Manual Add DP Form (Admin) -->
+            <details class="p-4 rounded-2xl bg-void-950 border border-white/10 group">
+                <summary class="cursor-pointer font-bold text-xs sm:text-sm text-limitless-cyan flex items-center gap-2 list-none">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i> Tambah Data DP Manual (Klik untuk buka)
+                </summary>
+                <form id="adminAddDpForm" class="mt-4 space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input type="text" id="admDpName" required placeholder="Nama Pembeli *" class="px-3.5 py-2.5 rounded-xl bg-void-900 border border-white/10 text-xs sm:text-sm text-white">
+                        <input type="text" id="admDpWa" required placeholder="No. WA (08xx / 628xx) *" class="px-3.5 py-2.5 rounded-xl bg-void-900 border border-white/10 text-xs sm:text-sm text-white">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <select id="admDpAccSelect" onchange="onAdminDpAccChange()" class="px-3.5 py-2.5 rounded-xl bg-void-900 border border-white/10 text-xs sm:text-sm text-white">
+                            <option value="">-- Pilih dari Katalog atau Ketik Manual --</option>
+                        </select>
+                        <input type="text" id="admDpAccManual" placeholder="Nama Akun (jika ketik manual)" class="px-3.5 py-2.5 rounded-xl bg-void-900 border border-white/10 text-xs sm:text-sm text-white">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <input type="number" id="admDpTotal" required min="0" placeholder="Total Harga (Rp) *" class="px-3.5 py-2.5 rounded-xl bg-void-900 border border-white/10 text-xs sm:text-sm text-white">
+                        <input type="number" id="admDpAmount" required min="0" placeholder="Nominal DP (Rp) *" class="px-3.5 py-2.5 rounded-xl bg-void-900 border border-white/10 text-xs sm:text-sm text-white">
+                        <input type="date" id="admDpDate" required class="px-3.5 py-2.5 rounded-xl bg-void-900 border border-white/10 text-xs sm:text-sm text-white">
+                    </div>
+                    <input type="text" id="admDpNote" placeholder="Catatan tambahan (opsional)" class="w-full px-3.5 py-2.5 rounded-xl bg-void-900 border border-white/10 text-xs sm:text-sm text-white">
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-400 text-void-950 font-bold text-xs">Simpan Data DP</button>
+                </form>
+            </details>
+
+            <!-- DP List Container -->
+            <div id="adminDpList" class="space-y-3">
+                <!-- Rendered via JS -->
+            </div>
+            <div id="adminDpEmpty" class="hidden text-center py-10 text-sm text-slate-400">
+                Belum ada data DP yang masuk.
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Finance Modal (Pemasukan, Pengeluaran, Tabungan & Dana Darurat) -->
+    <div id="financeModal" class="fixed inset-0 z-[115] hidden items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl w-full max-w-4xl p-5 sm:p-6 border-emerald-400/40 animate-modal max-h-[92vh] overflow-y-auto space-y-5">
+            <div class="flex items-center justify-between gap-3">
+                <div>
+                    <h3 class="font-display font-bold text-lg sm:text-xl text-white flex items-center gap-2">
+                        <i data-lucide="wallet" class="w-5 h-5 text-emerald-400"></i> Keuangan Toko (Khusus Admin)
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Pemasukan, pengeluaran, total tabungan & dana darurat</p>
+                </div>
+                <button onclick="closeModal('financeModal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="p-4 rounded-2xl bg-void-950 border border-emerald-500/30">
+                    <p class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Total Pemasukan</p>
+                    <p id="finTotalIncome" class="font-display font-extrabold text-base sm:text-lg text-white mt-1">Rp 0</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-void-950 border border-rose-500/30">
+                    <p class="text-[10px] font-bold text-rose-400 uppercase tracking-wider">Total Pengeluaran</p>
+                    <p id="finTotalExpense" class="font-display font-extrabold text-base sm:text-lg text-white mt-1">Rp 0</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-void-950 border border-limitless-cyan/30">
+                    <p class="text-[10px] font-bold text-limitless-cyan uppercase tracking-wider">Total Tabungan</p>
+                    <p id="finTotalSavings" class="font-display font-extrabold text-base sm:text-lg text-limitless-cyan mt-1">Rp 0</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-void-950 border border-amber-500/30">
+                    <div class="flex items-center justify-between gap-1">
+                        <p class="text-[10px] font-bold text-amber-400 uppercase tracking-wider">Dana Darurat</p>
+                        <button type="button" onclick="editEmergencyFund()" class="text-[10px] text-amber-300 hover:underline font-semibold">Edit</button>
+                    </div>
+                    <p id="finEmergencyFund" class="font-display font-extrabold text-base sm:text-lg text-amber-300 mt-1">Rp 0</p>
+                </div>
+            </div>
+
+            <!-- Add / Edit Finance Entry Form -->
+            <form id="financeForm" class="p-4 rounded-2xl bg-void-950 border border-white/10 space-y-3">
+                <p id="finFormTitle" class="text-xs font-bold text-limitless-cyan uppercase tracking-wider">Tambah Catatan Keuangan</p>
+                <input type="hidden" id="finEditId">
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <select id="finType" class="px-3.5 py-2.5 rounded-xl bg-void-900 border border-white/10 text-xs sm:text-sm text-white">
+                        <option value="income">Pemasukan (+)</option>
+                        <option value="expense">Pengeluaran (-)</option>
+                    </select>
+                    <input type="text" id="finTitle" required placeholder="Keterangan (cth: Akun MLBB SOLD)" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-void-900 border border-white/10 text-xs sm:text-sm text-white">
+                    <input type="number" id="finAmount" required min="0" placeholder="Nominal (Rp)" class="px-3.5 py-2.5 rounded-xl bg-void-900 border border-white/10 text-xs sm:text-sm text-white">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <input type="date" id="finDate" required class="px-3.5 py-2.5 rounded-xl bg-void-900 border border-white/10 text-xs sm:text-sm text-white">
+                    <input type="text" id="finNote" placeholder="Catatan tambahan (opsional)" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-void-900 border border-white/10 text-xs sm:text-sm text-white">
+                </div>
+                <div class="flex gap-2">
+                    <button type="submit" id="finSubmitBtn" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-void-950 font-bold text-xs">Simpan Catatan</button>
+                    <button type="button" id="finCancelEditBtn" onclick="resetFinanceForm()" class="hidden px-4 py-2.5 rounded-xl bg-void-800 hover:bg-void-700 text-slate-300 font-bold text-xs">Batal</button>
+                </div>
+            </form>
+
+            <!-- Finance Entries List -->
+            <div id="financeList" class="space-y-2.5">
+                <!-- Rendered via JS -->
+            </div>
+            <div id="financeEmpty" class="hidden text-center py-8 text-sm text-slate-400">
+                Belum ada catatan pemasukan atau pengeluaran.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ================= DEFAULT STATE & STORAGE =================
+        const STORAGE_KEY = 'prince_felix_store_v1';
+
+        const DEFAULT_QRIS_SVG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+                <rect width="240" height="240" fill="#ffffff"/>
+                <rect x="20" y="20" width="60" height="60" fill="none" stroke="#060913" stroke-width="10"/>
+                <rect x="35" y="35" width="30" height="30" fill="#060913"/>
+                <rect x="160" y="20" width="60" height="60" fill="none" stroke="#060913" stroke-width="10"/>
+                <rect x="175" y="35" width="30" height="30" fill="#060913"/>
+                <rect x="20" y="160" width="60" height="60" fill="none" stroke="#060913" stroke-width="10"/>
+                <rect x="35" y="175" width="30" height="30" fill="#060913"/>
+                <rect x="95" y="25" width="15" height="15" fill="#060913"/>
+                <rect x="120" y="25" width="20" height="15" fill="#00d4ff"/>
+                <rect x="95" y="55" width="30" height="15" fill="#060913"/>
+                <rect x="95" y="95" width="50" height="50" rx="8" fill="#060913"/>
+                <text x="120" y="125" font-family="Arial, sans-serif" font-weight="bold" font-size="14" fill="#00d4ff" text-anchor="middle">QRIS</text>
+                <rect x="25" y="100" width="20" height="15" fill="#060913"/>
+                <rect x="55" y="110" width="20" height="25" fill="#060913"/>
+                <rect x="160" y="100" width="15" height="40" fill="#060913"/>
+                <rect x="190" y="110" width="25" height="20" fill="#a855f7"/>
+                <rect x="95" y="165" width="25" height="20" fill="#060913"/>
+                <rect x="135" y="165" width="25" height="25" fill="#060913"/>
+                <rect x="175" y="170" width="40" height="15" fill="#060913"/>
+                <rect x="100" y="200" width="45" height="15" fill="#060913"/>
+                <rect x="165" y="200" width="20" height="20" fill="#00d4ff"/>
+            </svg>
+        `);
+
+        const defaultData = {
+            adminPin: 'HEIL2709',
+            dpFeePercent: 20,
+            ownerWa: '6281234567890',
+            qris: {
+                name: 'PRINCE FELIX STORE',
+                image: DEFAULT_QRIS_SVG
+            },
+            accounts: [
+                {
+                    id: 'acc1',
+                    title: 'MLBB Mythic Glory 100★ | Collector & Legend',
+                    category: 'Game',
+                    price: 1850000,
+                    status: 'READY',
+                    desc: 'All Unbind / Moonton sepaket email. 340+ Skin, Emblem Max. Minus: tidak ada, siap rekber atau direct.',
+                    image: ''
+                },
+                {
+                    id: 'acc2',
+                    title: 'Akun TikTok 25K Followers Aktif (Organik)',
+                    category: 'Sosmed',
+                    price: 450000,
+                    status: 'BOOKED (DP)',
+                    desc: 'Live studio aktif, keranjang kuning ready. Email pertama diberikan penuh. Cocok untuk affiliate.',
+                    image: ''
+                },
+                {
+                    id: 'acc3',
+                    title: 'Free Fire Old Sultan | 3 Evo Gun Max',
+                    category: 'Game',
+                    price: 850000,
+                    status: 'READY',
+                    desc: 'Bind Google polos. AK Draco, MP40 Cobra, Scar Megalodon Max. Vault 320+ item langka.',
+                    image: ''
+                },
+                {
+                    id: 'acc4',
+                    title: 'Netflix Premium 4K Private (1 Bulan)',
+                    category: 'Aplikasi Premium',
+                    price: 38000,
+                    status: 'SOLD',
+                    desc: 'Akun private full garansi anti-hold, bisa di HP, TV, dan Laptop.',
+                    image: ''
+                }
+            ],
+            services: [
+                { id: 's1', category: 'sosmed', name: '1000 Followers Instagram Indo', price: 22000, desc: 'Real mix, proses 1-12 jam, garansi refill 30 hari.' },
+                { id: 's2', category: 'sosmed', name: '1000 Followers TikTok Permanen', price: 35000, desc: 'Aman untuk syarat Live & TikTok Shop.' },
+                { id: 's3', category: 'sosmed', name: '10.000 Views TikTok FYP Boost', price: 8000, desc: 'Masuk instan hitungan menit.' },
+                { id: 's4', category: 'topup', name: 'Mobile Legends 284 Diamonds', price: 78000, desc: 'Legal via ID + Server, proses 1-3 menit.' },
+                { id: 's5', category: 'topup', name: 'Free Fire 720 Diamonds', price: 92000, desc: 'Proses kilat via Player ID.' },
+                { id: 's6', category: 'topup', name: 'Pulsa All Operator Rp 50.000', price: 51500, desc: 'Telkomsel, XL, Indosat, Tri, Smartfren.' },
+                { id: 's7', category: 'nokos', name: 'Nokos WhatsApp (Indonesia +62)', price: 12000, desc: 'Fresh nomor baru, garansi OTP masuk.' },
+                { id: 's8', category: 'nokos', name: 'Nokos Telegram (Luar Negeri)', price: 10000, desc: 'Siap pakai untuk bot atau akun kedua.' },
+                { id: 's9', category: 'nokos', name: 'Nokos Shopee / Dana Fresh', price: 15000, desc: 'OTP cepat, aman untuk kebutuhan verifikasi.' }
+            ],
+            partners: [
+                { id: 'p1', name: 'Prince Felix (Owner)', role: 'Owner & Admin Utama JB', wa: '6281234567890' },
+                { id: 'p2', name: 'Gojo Admin Rekber', role: 'Partner Rekber Resmi', wa: '6289876543210' }
+            ],
+            rippers: [
+                {
+                    id: 'r1',
+                    reporter: 'Raka',
+                    reporterContact: '0857xxxx',
+                    alias: 'Store Palsu @felix_clone99',
+                    number: '089911223344 / DANA',
+                    loss: 250000,
+                    chrono: 'Mengaku sebagai admin Prince Felix untuk rekber akun MLBB, setelah transfer langsung blokir.',
+                    proof: '',
+                    status: 'TERVERIFIKASI PENIPU',
+                    date: '2026-12-20'
+                }
+            ],
+            testimonials: [
+                { id: 't1', name: 'Dimas P.', tx: 'Beli Akun MLBB', rating: 5, comment: 'Amanah banget bosku! Proses unbind dibantu sampai beres, anti ribet.' },
+                { id: 't2', name: 'Nadia S.', tx: 'Suntik Followers IG', rating: 5, comment: 'Followers masuk cepet banget dan harganya murah. Langganan terus di Prince Felix.' },
+                { id: 't3', name: 'Fajar K.', tx: 'DP Akun FF + Nokos', rating: 5, comment: 'Aturan DP jelas dan transparan. Hari ke-3 lunas langsung serah terima aman!' }
+            ],
+            payments: [
+                { id: 'pay1', provider: 'DANA', number: '081234567890', holder: 'Prince Felix' },
+                { id: 'pay2', provider: 'OVO / GoPay', number: '081234567890', holder: 'Prince Felix' },
+                { id: 'pay3', provider: 'SeaBank', number: '901234567890', holder: 'Prince Felix' }
+            ],
+            socials: [
+                { id: 'soc1', type: 'Instagram', name: 'Instagram Resmi', handle: '@princefelix.store', url: 'https://instagram.com', desc: 'Feed stok & info promo terbaru', color: 'pink' },
+                { id: 'soc2', type: 'TikTok', name: 'TikTok Official', handle: '@princefelixstore', url: 'https://tiktok.com', desc: 'Konten review & testimoni akun', color: 'purple' },
+                { id: 'soc3', type: 'Saluran WhatsApp', name: 'Saluran WhatsApp', handle: 'Update Stok Harian', url: 'https://whatsapp.com/channel', desc: 'Notifikasi cepat setiap ada akun baru', color: 'emerald' },
+                { id: 'soc4', type: 'Grup WhatsApp', name: 'Grup WA JB Resmi', handle: 'Komunitas & Info Rekber', url: 'https://chat.whatsapp.com', desc: 'Diskusi aman bersama admin resmi', color: 'emerald' },
+                { id: 'soc5', type: 'Telegram', name: 'Telegram Channel', handle: '@princefelix_store', url: 'https://t.me', desc: 'Backup katalog & info anti-clone', color: 'sky' }
+            ],
+            dpList: [],
+            finance: {
+                emergencyFund: 0,
+                records: []
+            }
+        };
+
+        let storeData = loadData();
+        let isAdmin = false;
+        let accStatusFilter = 'Semua';
+        let accCategoryFilter = 'Semua';
+        let activeServiceTab = 'sosmed';
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return JSON.parse(JSON.stringify(defaultData));
+                return { ...JSON.parse(JSON.stringify(defaultData)), ...JSON.parse(raw) };
+            } catch (e) {
+                return JSON.parse(JSON.stringify(defaultData));
+            }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(storeData));
+                updateStats();
+            } catch (e) {
+                showToast('Gagal menyimpan (kapasitas browser penuh)', 'error');
+            }
+        }
+
+        const formatRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+        const escapeHtml = (str) => String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const colors = type === 'error'
+                ? 'bg-rose-950/95 border-rose-500/50 text-rose-200'
+                : 'bg-void-900/95 border-limitless-cyan/50 text-limitless-cyan';
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto animate-toast px-4 py-3 rounded-xl border backdrop-blur-xl text-xs sm:text-sm font-semibold shadow-2xl flex items-center gap-2 ${colors}`;
+            el.innerHTML = `<i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 shrink-0"></i><span>${escapeHtml(msg)}</span>`;
+            container.appendChild(el);
+            lucide.createIcons();
+            setTimeout(() => el.remove(), 3200);
+        }
+
+        function copyText(text, label = 'Teks') {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(`${label} berhasil disalin!`);
+            } catch (e) {
+                showToast('Gagal menyalin', 'error');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // ================= STATS =================
+        function updateStats() {
+            document.getElementById('statReady').textContent = storeData.accounts.filter(a => a.status === 'READY').length;
+            document.getElementById('statPartners').textContent = storeData.partners.length;
+            document.getElementById('statRippers').textContent = storeData.rippers.filter(r => r.status === 'TERVERIFIKASI PENIPU').length;
+        }
+
+        // ================= ADMIN AUTH =================
+        function openAdminLoginModal() {
+            if (isAdmin) {
+                openAdminSettingsModal();
+                return;
+            }
+            document.getElementById('adminPinInput').value = '';
+            openModal('adminLoginModal');
+        }
+
+        function openAdminSettingsModal() {
+            openModal('adminSettingsModal');
+        }
+
+        document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pin = document.getElementById('adminPinInput').value.trim();
+            if (pin === storeData.adminPin) {
+                isAdmin = true;
+                document.body.classList.add('is-admin');
+                document.getElementById('adminBtnLabel').textContent = 'Mode Admin';
+                closeModal('adminLoginModal');
+                renderAll();
+                showToast('Login berhasil! Mode Admin aktif.');
+            } else {
+                showToast('PIN Admin salah!', 'error');
+            }
+        });
+
+        function logoutAdmin() {
+            isAdmin = false;
+            document.body.classList.remove('is-admin');
+            document.getElementById('adminBtnLabel').textContent = 'Admin';
+            renderAll();
+            showToast('Keluar dari Mode Admin.');
+        }
+
+        document.getElementById('changePinForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newPin = document.getElementById('newPinInput').value.trim();
+            if (newPin.length < 4) return showToast('PIN minimal 4 karakter', 'error');
+            // Timpa & hapus PIN lama sepenuhnya dari database localStorage
+            delete storeData.adminPin;
+            storeData.adminPin = newPin;
+            saveData();
+            document.getElementById('newPinInput').value = '';
+            showToast('PIN lama dihapus! Hanya PIN baru yang sekarang aktif.');
+        });
+
+        function exportData() {
+            const blob = new Blob([JSON.stringify(storeData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `prince-felix-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup JSON berhasil diunduh!');
+        }
+
+        document.getElementById('importJsonInput').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(reader.result);
+                    storeData = { ...JSON.parse(JSON.stringify(defaultData)), ...parsed };
+                    saveData();
+                    renderAll();
+                    closeModal('adminSettingsModal');
+                    showToast('Data berhasil di-import!');
+                } catch (err) {
+                    showToast('File JSON tidak valid!', 'error');
+                }
+            };
+            reader.readAsText(file);
+        });
+
+        function resetAllData() {
+            storeData = JSON.parse(JSON.stringify(defaultData));
+            saveData();
+            renderAll();
+            closeModal('adminSettingsModal');
+            showToast('Semua data dikembalikan ke default.');
+        }
+
+        // ================= ACCOUNTS CATALOG =================
+        function renderAccountFilters() {
+            const statuses = ['Semua', 'READY', 'BOOKED (DP)', 'SOLD'];
+            document.getElementById('statusFilters').innerHTML = statuses.map(s => `
+                <button onclick="accStatusFilter='${s}'; renderAccountFilters(); renderAccounts();"
+                    class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${accStatusFilter === s ? 'bg-limitless-cyan text-void-950' : 'bg-void-950 text-slate-400 border border-white/10 hover:text-white'}">
+                    ${s}
+                </button>
+            `).join('');
+
+            const cats = ['Semua', ...new Set(storeData.accounts.map(a => a.category))];
+            document.getElementById('categoryFilters').innerHTML = cats.map(c => `
+                <button onclick="accCategoryFilter='${c.replace(/'/g, "\\'")}'; renderAccountFilters(); renderAccounts();"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${accCategoryFilter === c ? 'bg-limitless-purple/25 text-purple-200 border border-limitless-purple/50' : 'bg-void-950 text-slate-400 border border-white/10 hover:text-white'}">
+                    ${escapeHtml(c)}
+                </button>
+            `).join('');
+        }
+
+        function renderAccounts() {
+            const q = document.getElementById('accountSearch').value.toLowerCase();
+            const list = storeData.accounts.filter(a => {
+                const matchS = accStatusFilter === 'Semua' || a.status === accStatusFilter;
+                const matchC = accCategoryFilter === 'Semua' || a.category === accCategoryFilter;
+                const matchQ = a.title.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q) || a.category.toLowerCase().includes(q);
+                return matchS && matchC && matchQ;
+            });
+
+            const grid = document.getElementById('accountsGrid');
+            const empty = document.getElementById('accountsEmpty');
+
+            if (!list.length) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = list.map(acc => {
+                const badgeClass = acc.status === 'READY'
+                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                    : acc.status === 'BOOKED (DP)'
+                        ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                        : 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+
+                const waMsgBuy = encodeURIComponent(`Halo Prince Felix Store, saya mau BELI akun:\n• ${acc.title}\n• Kategori: ${acc.category}\n• Harga: ${formatRp(acc.price)}\nApakah masih ready?`);
+                const waMsgDp = encodeURIComponent(`Halo Prince Felix Store, saya mau AJUKAN DP (booking 7 hari) untuk akun:\n• ${acc.title}\n• Harga: ${formatRp(acc.price)}`);
+
+                const bannerHtml = acc.image
+                    ? `<img src="${escapeHtml(acc.image)}" alt="${escapeHtml(acc.title)}" class="w-full h-44 object-cover">`
+                    : `<div class="w-full h-44 bg-gradient-to-br from-void-800 via-blue-950/70 to-purple-950/70 flex flex-col items-center justify-center relative overflow-hidden">
+                         <div class="w-20 h-20 rounded-full border border-limitless-cyan/30 flex items-center justify-center bg-limitless-cyan/5">
+                             <i data-lucide="infinity" class="w-9 h-9 text-limitless-cyan/70"></i>
+                         </div>
+                         <span class="mt-2 font-display text-[10px] tracking-widest text-limitless-sky/70 uppercase">Prince Felix Verified</span>
+                       </div>`;
+
+                return `
+                    <article class="glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="relative">
+                                ${bannerHtml}
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-void-950/80 backdrop-blur-md border border-white/10 text-[10px] font-bold text-limitless-sky uppercase">
+                                    ${escapeHtml(acc.category)}
+                                </span>
+                                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg border backdrop-blur-md text-[10px] font-bold uppercase ${badgeClass}">
+                                    ${acc.status}
+                                </span>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-display font-bold text-sm sm:text-base text-white line-clamp-2">${escapeHtml(acc.title)}</h3>
+                                <p class="font-display font-extrabold text-xl text-transparent bg-clip-text bg-gradient-to-r from-limitless-cyan to-limitless-purple mt-1.5">${formatRp(acc.price)}</p>
+                                <div class="mt-3 p-3 rounded-xl bg-void-950/80 border border-white/5 text-xs text-slate-300 leading-relaxed">
+                                    <span class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Deskripsi Transparan</span>
+                                    ${escapeHtml(acc.desc)}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-5 pb-5 space-y-2">
+                            ${acc.status !== 'SOLD' ? `
+                                <div class="grid grid-cols-2 gap-2">
+                                    <a href="https://wa.me/${storeData.ownerWa}?text=${waMsgBuy}" target="_blank" rel="noopener noreferrer"
+                                        class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-limitless-cyan to-blue-600 text-void-950 font-bold text-xs flex items-center justify-center gap-1.5 hover:opacity-95">
+                                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Beli WA
+                                    </a>
+                                    <button type="button" onclick="openDpSubmitModal('${acc.id}')"
+                                        class="py-2.5 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center justify-center gap-1.5">
+                                        <i data-lucide="clock" class="w-3.5 h-3.5"></i> Ajukan DP
+                                    </button>
+                                </div>
+                            ` : `
+                                <div class="py-2.5 rounded-xl bg-void-950 border border-white/5 text-center text-xs font-bold text-slate-500 uppercase">Akun Sudah Terjual</div>
+                            `}
+
+                            ${isAdmin ? `
+                                <div class="flex items-center gap-1.5 pt-2 border-t border-white/10">
+                                    <button onclick="cycleAccountStatus('${acc.id}')" class="flex-1 py-1.5 rounded-lg bg-void-800 hover:bg-void-700 text-[11px] font-semibold text-limitless-cyan">Ganti Status</button>
+                                    <button onclick="openAccountModal('${acc.id}')" class="p-1.5 rounded-lg bg-void-800 hover:bg-void-700 text-amber-300" title="Edit"><i data-lucide="edit-3" class="w-3.5 h-3.5"></i></button>
+                                    <button onclick="deleteAccount('${acc.id}')" class="p-1.5 rounded-lg bg-void-800 hover:bg-rose-500/20 text-rose-400" title="Hapus"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function cycleAccountStatus(id) {
+            const acc = storeData.accounts.find(a => a.id === id);
+            if (!acc) return;
+            const prevStatus = acc.status;
+            const order = ['READY', 'BOOKED (DP)', 'SOLD'];
+            acc.status = order[(order.indexOf(acc.status) + 1) % order.length];
+            if (prevStatus !== 'SOLD' && acc.status === 'SOLD') {
+                addAutoIncomeFromSoldAccount(acc);
+            }
+            saveData();
+            renderAccounts();
+            showToast(`Status diubah menjadi ${acc.status}`);
+        }
+
+        function ensureFinanceState() {
+            if (!storeData.finance || typeof storeData.finance !== 'object') {
+                storeData.finance = { emergencyFund: 0, records: [] };
+            }
+            if (!Array.isArray(storeData.finance.records)) storeData.finance.records = [];
+        }
+
+        function addAutoIncomeFromSoldAccount(acc) {
+            ensureFinanceState();
+            storeData.finance.records.unshift({
+                id: 'fin' + Date.now(),
+                type: 'income',
+                title: `Penjualan Akun (SOLD): ${acc.title}`,
+                amount: Number(acc.price || 0),
+                date: new Date().toISOString().slice(0, 10),
+                note: 'Otomatis tercatat saat status akun diubah ke SOLD'
+            });
+            showToast(`Otomatis masuk ke Keuangan (+${formatRp(acc.price)})!`);
+        }
+
+        // ================= FINANCE MODAL (ADMIN ONLY) =================
+        function openFinanceModal() {
+            ensureFinanceState();
+            resetFinanceForm();
+            renderFinance();
+            openModal('financeModal');
+            lucide.createIcons();
+        }
+
+        function resetFinanceForm() {
+            document.getElementById('financeForm').reset();
+            document.getElementById('finEditId').value = '';
+            document.getElementById('finDate').value = new Date().toISOString().slice(0, 10);
+            document.getElementById('finFormTitle').textContent = 'Tambah Catatan Keuangan';
+            document.getElementById('finSubmitBtn').textContent = 'Simpan Catatan';
+            document.getElementById('finCancelEditBtn').classList.add('hidden');
+        }
+
+        function renderFinance() {
+            ensureFinanceState();
+            const records = storeData.finance.records;
+            const totalIncome = records.filter(r => r.type === 'income').reduce((sum, r) => sum + Number(r.amount || 0), 0);
+            const totalExpense = records.filter(r => r.type === 'expense').reduce((sum, r) => sum + Number(r.amount || 0), 0);
+            const emergencyFund = Number(storeData.finance.emergencyFund || 0);
+            const totalSavings = totalIncome - totalExpense;
+
+            document.getElementById('finTotalIncome').textContent = formatRp(totalIncome);
+            document.getElementById('finTotalExpense').textContent = formatRp(totalExpense);
+            document.getElementById('finTotalSavings').textContent = formatRp(totalSavings);
+            document.getElementById('finEmergencyFund').textContent = formatRp(emergencyFund);
+
+            const listEl = document.getElementById('financeList');
+            const emptyEl = document.getElementById('financeEmpty');
+            if (!records.length) {
+                listEl.innerHTML = '';
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+            emptyEl.classList.add('hidden');
+
+            listEl.innerHTML = records.map(r => {
+                const isInc = r.type === 'income';
+                return `
+                    <div class="p-3.5 rounded-2xl bg-void-950 border ${isInc ? 'border-emerald-500/20' : 'border-rose-500/20'} flex flex-wrap items-center justify-between gap-3">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${isInc ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">${isInc ? 'Masuk' : 'Keluar'}</span>
+                                <span class="text-[11px] text-slate-400 font-mono">${escapeHtml(r.date)}</span>
+                            </div>
+                            <p class="font-bold text-white text-sm mt-1 truncate">${escapeHtml(r.title)}</p>
+                            ${r.note ? `<p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(r.note)}</p>` : ''}
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="font-display font-bold text-sm ${isInc ? 'text-emerald-400' : 'text-rose-400'}">${isInc ? '+' : '-'}${formatRp(r.amount)}</span>
+                            <button onclick="editFinanceRecord('${r.id}')" title="Edit" class="p-2 rounded-lg bg-void-800 hover:bg-void-700 text-amber-300"><i data-lucide="edit-3" class="w-3.5 h-3.5"></i></button>
+                            <button onclick="deleteFinanceRecord('${r.id}')" title="Hapus" class="p-2 rounded-lg bg-void-800 hover:bg-rose-500/20 text-rose-400"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        document.getElementById('financeForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            ensureFinanceState();
+            const editId = document.getElementById('finEditId').value;
+            const payload = {
+                id: editId || 'fin' + Date.now(),
+                type: document.getElementById('finType').value,
+                title: document.getElementById('finTitle').value.trim(),
+                amount: Number(document.getElementById('finAmount').value || 0),
+                date: document.getElementById('finDate').value,
+                note: document.getElementById('finNote').value.trim()
+            };
+            if (editId) {
+                const idx = storeData.finance.records.findIndex(r => r.id === editId);
+                if (idx !== -1) storeData.finance.records[idx] = payload;
+                showToast('Catatan keuangan berhasil diperbarui!');
+            } else {
+                storeData.finance.records.unshift(payload);
+                showToast('Catatan keuangan ditambahkan!');
+            }
+            saveData();
+            resetFinanceForm();
+            renderFinance();
+        });
+
+        function editFinanceRecord(id) {
+            ensureFinanceState();
+            const r = storeData.finance.records.find(x => x.id === id);
+            if (!r) return;
+            document.getElementById('finEditId').value = r.id;
+            document.getElementById('finType').value = r.type;
+            document.getElementById('finTitle').value = r.title;
+            document.getElementById('finAmount').value = r.amount;
+            document.getElementById('finDate').value = r.date;
+            document.getElementById('finNote').value = r.note || '';
+            document.getElementById('finFormTitle').textContent = 'Edit Catatan Keuangan';
+            document.getElementById('finSubmitBtn').textContent = 'Simpan Perubahan';
+            document.getElementById('finCancelEditBtn').classList.remove('hidden');
+        }
+
+        function deleteFinanceRecord(id) {
+            ensureFinanceState();
+            storeData.finance.records = storeData.finance.records.filter(x => x.id !== id);
+            saveData();
+            renderFinance();
+            showToast('Catatan keuangan dihapus.');
+        }
+
+        function editEmergencyFund() {
+            ensureFinanceState();
+            const val = prompt('Masukkan nominal Dana Darurat (Rp):', storeData.finance.emergencyFund || 0);
+            if (val === null) return;
+            const num = Math.max(0, Number(String(val).replace(/\D/g, '')) || 0);
+            storeData.finance.emergencyFund = num;
+            saveData();
+            renderFinance();
+            showToast('Dana Darurat diperbarui!');
+        }
+
+        function deleteAccount(id) {
+            storeData.accounts = storeData.accounts.filter(a => a.id !== id);
+            saveData();
+            renderAccountFilters();
+            renderAccounts();
+            showToast('Akun dihapus.');
+        }
+
+        function openAccountModal(id = '') {
+            const form = document.getElementById('accountForm');
+            form.reset();
+            document.getElementById('accId').value = id;
+            if (id) {
+                const acc = storeData.accounts.find(a => a.id === id);
+                document.getElementById('accountModalTitle').textContent = 'Edit Akun';
+                document.getElementById('accTitle').value = acc.title;
+                document.getElementById('accCategory').value = acc.category;
+                document.getElementById('accPrice').value = acc.price;
+                document.getElementById('accStatus').value = acc.status;
+                document.getElementById('accDesc').value = acc.desc;
+                document.getElementById('accImageUrl').value = acc.image || '';
+            } else {
+                document.getElementById('accountModalTitle').textContent = 'Tambah Akun Baru';
+            }
+            openModal('accountModal');
+        }
+
+        document.getElementById('accountForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('accId').value;
+            const prevAcc = id ? storeData.accounts.find(a => a.id === id) : null;
+            const prevStatus = prevAcc ? prevAcc.status : '';
+            const fileInput = document.getElementById('accImageFile');
+            const finalize = (imgData) => {
+                const payload = {
+                    id: id || 'acc' + Date.now(),
+                    title: document.getElementById('accTitle').value.trim(),
+                    category: document.getElementById('accCategory').value.trim(),
+                    price: Number(document.getElementById('accPrice').value),
+                    status: document.getElementById('accStatus').value,
+                    desc: document.getElementById('accDesc').value.trim(),
+                    image: imgData || document.getElementById('accImageUrl').value.trim()
+                };
+                if (id) {
+                    const idx = storeData.accounts.findIndex(a => a.id === id);
+                    storeData.accounts[idx] = payload;
+                } else {
+                    storeData.accounts.unshift(payload);
+                }
+                if (prevStatus !== 'SOLD' && payload.status === 'SOLD') {
+                    addAutoIncomeFromSoldAccount(payload);
+                }
+                saveData();
+                renderAccountFilters();
+                renderAccounts();
+                closeModal('accountModal');
+                showToast('Data akun tersimpan!');
+            };
+
+            if (fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = () => finalize(reader.result);
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                finalize('');
+            }
+        });
+
+        document.getElementById('accountSearch').addEventListener('input', renderAccounts);
+
+        // ================= DP CALCULATOR =================
+        function updateDpCalc() {
+            const fee = Number(storeData.dpFeePercent || 20);
+            document.getElementById('dpFeeLabel').textContent = fee + '%';
+            document.getElementById('calcFeePct').textContent = fee;
+
+            const price = Math.max(0, Number(document.getElementById('calcPrice').value || 0));
+            const dp = Math.max(0, Number(document.getElementById('calcDp').value || 0));
+            const rem = Math.max(0, price - dp);
+            const feeAmt = Math.round(dp * (fee / 100));
+            const refund = Math.max(0, dp - feeAmt);
+
+            document.getElementById('calcRemaining').textContent = formatRp(rem);
+            document.getElementById('calcFeeAmt').textContent = formatRp(feeAmt);
+            document.getElementById('calcRefund').textContent = formatRp(refund);
+        }
+
+        function openDpRuleModal() {
+            document.getElementById('dpFeeInput').value = storeData.dpFeePercent;
+            openModal('dpRuleModal');
+        }
+
+        document.getElementById('dpRuleForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            storeData.dpFeePercent = Number(document.getElementById('dpFeeInput').value);
+            saveData();
+            updateDpCalc();
+            closeModal('dpRuleModal');
+            showToast('Fee batal DP diperbarui!');
+        });
+
+        document.getElementById('calcPrice').addEventListener('input', updateDpCalc);
+        document.getElementById('calcDp').addEventListener('input', updateDpCalc);
+
+        // ================= DP SUBMISSION & ADMIN TRACKER =================
+        function getDueDateStr(dateStr, days = 7) {
+            const d = new Date(dateStr + 'T00:00:00');
+            d.setDate(d.getDate() + days);
+            return d.toISOString().slice(0, 10);
+        }
+
+        function getDaysRemaining(dpDateStr) {
+            const due = new Date(getDueDateStr(dpDateStr, 7) + 'T00:00:00');
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            return Math.round((due - today) / (1000 * 60 * 60 * 24));
+        }
+
+        function normalizeWa(num) {
+            let n = String(num || '').replace(/\D/g, '');
+            if (n.startsWith('0')) n = '62' + n.slice(1);
+            return n;
+        }
+
+        let currentDpAccPrice = 0;
+
+        function openDpSubmitModal(accId) {
+            const acc = storeData.accounts.find(a => a.id === accId);
+            if (!acc) return;
+            currentDpAccPrice = Number(acc.price || 0);
+            document.getElementById('dpSubmitForm').reset();
+            document.getElementById('dpSubAccId').value = acc.id;
+            document.getElementById('dpSubAccTitle').textContent = acc.title;
+            document.getElementById('dpSubAccPrice').textContent = formatRp(currentDpAccPrice);
+            document.getElementById('dpSubFeeLabel').textContent = (storeData.dpFeePercent || 20) + '%';
+            document.getElementById('dpSubAmount').value = Math.round(currentDpAccPrice * 0.2);
+            updateDpSubmitSummary();
+            openModal('dpSubmitModal');
+            lucide.createIcons();
+        }
+
+        function setDpQuickPct(pct) {
+            document.getElementById('dpSubAmount').value = Math.round(currentDpAccPrice * (pct / 100));
+            updateDpSubmitSummary();
+        }
+
+        function updateDpSubmitSummary() {
+            const dp = Math.max(0, Number(document.getElementById('dpSubAmount').value || 0));
+            const rem = Math.max(0, currentDpAccPrice - dp);
+            const todayStr = new Date().toISOString().slice(0, 10);
+            const dueStr = getDueDateStr(todayStr, 7);
+            document.getElementById('dpSubTotalView').textContent = formatRp(currentDpAccPrice);
+            document.getElementById('dpSubAmountView').textContent = formatRp(dp);
+            document.getElementById('dpSubRemainView').textContent = formatRp(rem);
+            document.getElementById('dpSubDueView').textContent = dueStr;
+        }
+
+        document.getElementById('dpSubAmount').addEventListener('input', updateDpSubmitSummary);
+
+        document.getElementById('dpSubmitForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const accId = document.getElementById('dpSubAccId').value;
+            const acc = storeData.accounts.find(a => a.id === accId);
+            const name = document.getElementById('dpSubName').value.trim();
+            const waRaw = document.getElementById('dpSubWa').value.trim();
+            const dpAmount = Math.max(0, Number(document.getElementById('dpSubAmount').value || 0));
+            const total = Number(acc ? acc.price : currentDpAccPrice);
+            const rem = Math.max(0, total - dpAmount);
+            const dpDate = new Date().toISOString().slice(0, 10);
+            const dueDate = getDueDateStr(dpDate, 7);
+
+            if (!Array.isArray(storeData.dpList)) storeData.dpList = [];
+            storeData.dpList.unshift({
+                id: 'dp' + Date.now(),
+                name,
+                wa: waRaw,
+                accId: acc ? acc.id : '',
+                accTitle: acc ? acc.title : '-',
+                totalPrice: total,
+                dpAmount,
+                dpDate,
+                note: 'Pengajuan via website',
+                status: 'Menunggu Konfirmasi'
+            });
+            saveData();
+            updateDpAlertBadge();
+            closeModal('dpSubmitModal');
+            showToast('Format DP tersimpan! Membuka WhatsApp Admin...');
+
+            const msg = `Halo Prince Felix Store, saya mau *AJUKAN DP AKUN*:\n\n` +
+                `• Nama: ${name}\n` +
+                `• No. WA: ${waRaw}\n` +
+                `• Akun: ${acc ? acc.title : '-'}\n` +
+                `• Total Harga: ${formatRp(total)}\n` +
+                `• Nominal DP: ${formatRp(dpAmount)}\n` +
+                `• Sisa Pelunasan: ${formatRp(rem)}\n` +
+                `• Jatuh Tempo (H+7): ${dueDate}\n\n` +
+                `Saya lanjut payment & kirim bukti TF di sini ya min.`;
+
+            window.open(`https://wa.me/${storeData.ownerWa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        });
+
+        function updateDpAlertBadge() {
+            const list = Array.isArray(storeData.dpList) ? storeData.dpList : [];
+            const alertCount = list.filter(item => {
+                if (item.status !== 'Aktif' && item.status !== 'Menunggu Konfirmasi') return false;
+                return getDaysRemaining(item.dpDate) <= 2;
+            }).length;
+
+            const badge = document.getElementById('adminDpAlertBadge');
+            if (!badge) return;
+            if (alertCount > 0) {
+                badge.textContent = alertCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function openDpManagerModal() {
+            populateAdminDpAccountSelect();
+            document.getElementById('admDpDate').value = new Date().toISOString().slice(0, 10);
+            renderAdminDpList();
+            openModal('dpManagerModal');
+            lucide.createIcons();
+        }
+
+        function populateAdminDpAccountSelect() {
+            const sel = document.getElementById('admDpAccSelect');
+            sel.innerHTML = `<option value="">-- Pilih dari Katalog atau Ketik Manual --</option>` +
+                storeData.accounts.map(a => `<option value="${a.id}">${escapeHtml(a.title)} (${formatRp(a.price)})</option>`).join('');
+        }
+
+        function onAdminDpAccChange() {
+            const id = document.getElementById('admDpAccSelect').value;
+            const acc = storeData.accounts.find(a => a.id === id);
+            if (acc) {
+                document.getElementById('admDpAccManual').value = acc.title;
+                document.getElementById('admDpTotal').value = acc.price;
+            }
+        }
+
+        document.getElementById('adminAddDpForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const accId = document.getElementById('admDpAccSelect').value;
+            const acc = storeData.accounts.find(a => a.id === accId);
+            const accTitle = document.getElementById('admDpAccManual').value.trim() || (acc ? acc.title : 'Akun Custom');
+            if (!Array.isArray(storeData.dpList)) storeData.dpList = [];
+            storeData.dpList.unshift({
+                id: 'dp' + Date.now(),
+                name: document.getElementById('admDpName').value.trim(),
+                wa: document.getElementById('admDpWa').value.trim(),
+                accId: accId || '',
+                accTitle,
+                totalPrice: Number(document.getElementById('admDpTotal').value || 0),
+                dpAmount: Number(document.getElementById('admDpAmount').value || 0),
+                dpDate: document.getElementById('admDpDate').value,
+                note: document.getElementById('admDpNote').value.trim(),
+                status: 'Aktif'
+            });
+            saveData();
+            e.target.reset();
+            document.getElementById('admDpDate').value = new Date().toISOString().slice(0, 10);
+            renderAdminDpList();
+            showToast('Data DP manual ditambahkan! Status akun di katalog tetap manual.');
+        });
+
+        function renderAdminDpList() {
+            updateDpAlertBadge();
+            const list = Array.isArray(storeData.dpList) ? storeData.dpList : [];
+            const container = document.getElementById('adminDpList');
+            const empty = document.getElementById('adminDpEmpty');
+            const banner = document.getElementById('dpOverdueBanner');
+            const bannerText = document.getElementById('dpOverdueBannerText');
+
+            const overdueItems = list.filter(i => (i.status === 'Aktif' || i.status === 'Menunggu Konfirmasi') && getDaysRemaining(i.dpDate) < 0);
+            const dueSoonItems = list.filter(i => (i.status === 'Aktif' || i.status === 'Menunggu Konfirmasi') && getDaysRemaining(i.dpDate) >= 0 && getDaysRemaining(i.dpDate) <= 2);
+
+            if (overdueItems.length > 0 || dueSoonItems.length > 0) {
+                banner.classList.remove('hidden');
+                const parts = [];
+                if (overdueItems.length > 0) parts.push(`${overdueItems.length} DP sudah LEWAT jatuh tempo 7 hari`);
+                if (dueSoonItems.length > 0) parts.push(`${dueSoonItems.length} DP mendekati jatuh tempo (<= 2 hari)`);
+                bannerText.textContent = `Perhatian Admin: Terdapat ${parts.join(' dan ')}. Segera hubungi pembeli melalui WhatsApp.`;
+            } else {
+                banner.classList.add('hidden');
+            }
+
+            if (!list.length) {
+                container.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            const feePct = Number(storeData.dpFeePercent || 20);
+
+            container.innerHTML = list.map(item => {
+                const rem = Math.max(0, Number(item.totalPrice) - Number(item.dpAmount));
+                const dueDate = getDueDateStr(item.dpDate, 7);
+                const daysLeft = getDaysRemaining(item.dpDate);
+                const isActiveOrPending = item.status === 'Aktif' || item.status === 'Menunggu Konfirmasi';
+
+                let countdownHtml = '';
+                if (isActiveOrPending) {
+                    if (daysLeft < 0) {
+                        countdownHtml = `<span class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold">⚠️ LEWAT ${Math.abs(daysLeft)} HARI - JATUH TEMPO!</span>`;
+                    } else if (daysLeft === 0) {
+                        countdownHtml = `<span class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold">⚠️ Hari Ini Jatuh Tempo!</span>`;
+                    } else if (daysLeft === 1) {
+                        countdownHtml = `<span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold">Besok Jatuh Tempo!</span>`;
+                    } else {
+                        countdownHtml = `<span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">Sisa ${daysLeft} hari</span>`;
+                    }
+                }
+
+                const statusBadge = item.status === 'Lunas'
+                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                    : item.status === 'Refund/Batal'
+                        ? 'bg-slate-500/20 text-slate-300 border-slate-500/40'
+                        : item.status === 'Menunggu Konfirmasi'
+                            ? 'bg-limitless-cyan/20 text-limitless-cyan border-limitless-cyan/40'
+                            : 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+
+                const feeAmt = Math.round(Number(item.dpAmount) * (feePct / 100));
+                const refundAmt = Math.max(0, Number(item.dpAmount) - feeAmt);
+
+                return `
+                    <div class="p-4 rounded-2xl bg-void-950 border ${isActiveOrPending && daysLeft <= 0 ? 'border-rose-500/50' : 'border-white/10'} space-y-3">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h4 class="font-bold text-white text-sm">${escapeHtml(item.name)}</h4>
+                                    <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold uppercase ${statusBadge}">${escapeHtml(item.status)}</span>
+                                    ${countdownHtml}
+                                </div>
+                                <p class="text-xs text-limitless-sky mt-1 font-semibold">${escapeHtml(item.accTitle)}</p>
+                                ${item.note ? `<p class="text-[11px] text-slate-400 mt-0.5">Catatan: ${escapeHtml(item.note)}</p>` : ''}
+                            </div>
+                            <a href="https://wa.me/${normalizeWa(item.wa)}" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-void-950 border border-emerald-500/35 text-xs font-bold transition-colors shrink-0">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> ${escapeHtml(item.wa)}
+                            </a>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs p-3 rounded-xl bg-void-900 border border-white/5">
+                            <div><span class="text-slate-500 block">Total Harga</span><strong class="text-white">${formatRp(item.totalPrice)}</strong></div>
+                            <div><span class="text-slate-500 block">Sudah DP</span><strong class="text-amber-300">${formatRp(item.dpAmount)}</strong></div>
+                            <div><span class="text-slate-500 block">Sisa Pelunasan</span><strong class="text-limitless-cyan">${formatRp(rem)}</strong></div>
+                            <div><span class="text-slate-500 block">DP / Jatuh Tempo</span><strong class="text-slate-200">${item.dpDate} / ${dueDate}</strong></div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] text-slate-400">Estimasi Refund jika batal (potong ${feePct}%): <strong class="text-emerald-400">${formatRp(refundAmt)}</strong></span>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                ${item.status === 'Menunggu Konfirmasi' ? `<button onclick="dpActionConfirm('${item.id}')" class="px-3 py-1.5 rounded-lg bg-limitless-cyan text-void-950 font-bold text-xs">Konfirmasi DP</button>` : ''}
+                                ${isActiveOrPending ? `<button onclick="dpActionPaid('${item.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-void-950 font-bold text-xs">Tandai Lunas</button>` : ''}
+                                ${isActiveOrPending ? `<button onclick="dpActionRefund('${item.id}')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-bold text-xs">Refund / Batal</button>` : ''}
+                                <button onclick="dpActionDelete('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500 text-rose-300 hover:text-white text-xs font-bold">Hapus</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function dpActionConfirm(id) {
+            const item = storeData.dpList.find(x => x.id === id);
+            if (!item) return;
+            item.status = 'Aktif';
+            saveData();
+            renderAdminDpList();
+            showToast('DP dikonfirmasi! Jangan lupa ubah status akun di katalog secara manual bila perlu.');
+        }
+
+        function dpActionPaid(id) {
+            const item = storeData.dpList.find(x => x.id === id);
+            if (!item) return;
+            item.status = 'Lunas';
+            saveData();
+            renderAdminDpList();
+            showToast('DP ditandai Lunas! Silakan ubah status akun di katalog menjadi SOLD secara manual.');
+        }
+
+        function dpActionRefund(id) {
+            const item = storeData.dpList.find(x => x.id === id);
+            if (!item) return;
+            const feePct = Number(storeData.dpFeePercent || 20);
+            const feeAmt = Math.round(Number(item.dpAmount) * (feePct / 100));
+            const refundAmt = Math.max(0, Number(item.dpAmount) - feeAmt);
+            item.status = 'Refund/Batal';
+            saveData();
+            renderAdminDpList();
+            showToast(`DP dibatalkan. Refund: ${formatRp(refundAmt)} (potong fee ${formatRp(feeAmt)}). Ubah status akun manual di katalog bila perlu.`);
+        }
+
+        function dpActionPaid(id) {
+            const item = storeData.dpList.find(x => x.id === id);
+            if (!item) return;
+            item.status = 'Lunas';
+            const acc = storeData.accounts.find(a => a.id === item.accId);
+            if (acc) acc.status = 'SOLD';
+            saveData();
+            renderAccounts();
+            renderAdminDpList();
+            showToast('DP ditandai Lunas! Status akun otomatis diubah ke SOLD.');
+        }
+
+        function dpActionRefund(id) {
+            const item = storeData.dpList.find(x => x.id === id);
+            if (!item) return;
+            const feePct = Number(storeData.dpFeePercent || 20);
+            const feeAmt = Math.round(Number(item.dpAmount) * (feePct / 100));
+            const refundAmt = Math.max(0, Number(item.dpAmount) - feeAmt);
+            item.status = 'Refund/Batal';
+            const acc = storeData.accounts.find(a => a.id === item.accId);
+            if (acc) acc.status = 'READY';
+            saveData();
+            renderAccounts();
+            renderAdminDpList();
+            showToast(`DP dibatalkan. Refund: ${formatRp(refundAmt)} (potong fee ${formatRp(feeAmt)}). Akun kembali READY.`);
+        }
+
+        function dpActionDelete(id) {
+            storeData.dpList = (storeData.dpList || []).filter(x => x.id !== id);
+            saveData();
+            renderAdminDpList();
+            showToast('Data DP dihapus.');
+        }
+
+        function setServiceTab(tab) {
+            activeServiceTab = tab;
+            document.querySelectorAll('.service-tab-btn').forEach(btn => {
+                const isActive = btn.dataset.tab === tab;
+                btn.className = `service-tab-btn px-5 py-3 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-2 ${
+                    isActive
+                        ? 'bg-gradient-to-r from-limitless-purple to-limitless-cyan text-void-950 shadow-lg shadow-limitless-cyan/20'
+                        : 'bg-void-900 border border-white/10 text-slate-400 hover:text-white hover:border-limitless-cyan/30'
+                }`;
+            });
+            renderServices();
+        }
+
+        function renderServices() {
+            const list = storeData.services.filter(s => s.category === activeServiceTab);
+            document.getElementById('servicesGrid').innerHTML = list.map(s => {
+                const waMsg = encodeURIComponent(`Halo Prince Felix Store, saya mau order layanan:\n• ${s.name}\n• Harga: ${formatRp(s.price)}`);
+                return `
+                    <div class="glass-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <h3 class="font-bold text-white text-sm sm:text-base">${escapeHtml(s.name)}</h3>
+                                <span class="font-display font-bold text-limitless-cyan text-sm shrink-0">${formatRp(s.price)}</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-2 leading-relaxed">${escapeHtml(s.desc)}</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a href="https://wa.me/${storeData.ownerWa}?text=${waMsg}" target="_blank" rel="noopener noreferrer"
+                                class="flex-1 py-2.5 rounded-xl bg-void-800 hover:bg-limitless-cyan hover:text-void-950 border border-limitless-cyan/30 text-limitless-cyan font-bold text-xs text-center transition-colors">
+                                Order via WA
+                            </a>
+                            ${isAdmin ? `
+                                <button onclick="openServiceModal('${s.id}')" class="p-2.5 rounded-xl bg-void-800 text-amber-300 hover:bg-void-700"><i data-lucide="edit-3" class="w-4 h-4"></i></button>
+                                <button onclick="deleteService('${s.id}')" class="p-2.5 rounded-xl bg-void-800 text-rose-400 hover:bg-rose-500/20"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function openServiceModal(id = '') {
+            document.getElementById('serviceForm').reset();
+            document.getElementById('srvId').value = id;
+            document.getElementById('srvCategory').value = activeServiceTab;
+            if (id) {
+                const s = storeData.services.find(x => x.id === id);
+                document.getElementById('serviceModalTitle').textContent = 'Edit Layanan';
+                document.getElementById('srvCategory').value = s.category;
+                document.getElementById('srvName').value = s.name;
+                document.getElementById('srvPrice').value = s.price;
+                document.getElementById('srvDesc').value = s.desc;
+            } else {
+                document.getElementById('serviceModalTitle').textContent = 'Tambah Layanan';
+            }
+            openModal('serviceModal');
+        }
+
+        document.getElementById('serviceForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('srvId').value;
+            const payload = {
+                id: id || 's' + Date.now(),
+                category: document.getElementById('srvCategory').value,
+                name: document.getElementById('srvName').value.trim(),
+                price: Number(document.getElementById('srvPrice').value),
+                desc: document.getElementById('srvDesc').value.trim()
+            };
+            if (id) {
+                const i = storeData.services.findIndex(x => x.id === id);
+                storeData.services[i] = payload;
+            } else {
+                storeData.services.push(payload);
+            }
+            saveData();
+            setServiceTab(payload.category);
+            closeModal('serviceModal');
+            showToast('Layanan berhasil disimpan!');
+        });
+
+        function deleteService(id) {
+            storeData.services = storeData.services.filter(x => x.id !== id);
+            saveData();
+            renderServices();
+            showToast('Layanan dihapus.');
+        }
+
+        // ================= PARTNERS =================
+        function renderPartners() {
+            document.getElementById('partnersGrid').innerHTML = storeData.partners.map(p => `
+                <div class="glass-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between gap-4 border-emerald-500/20">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="badge-check" class="w-6 h-6"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h3 class="font-bold text-white text-sm sm:text-base truncate">${escapeHtml(p.name)}</h3>
+                            <p class="text-xs text-emerald-300 font-semibold">${escapeHtml(p.role)}</p>
+                            <p class="text-xs text-slate-400 mt-1 font-mono">+${escapeHtml(p.wa)}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a href="https://wa.me/${escapeHtml(p.wa)}" target="_blank" rel="noopener noreferrer"
+                            class="flex-1 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-void-950 border border-emerald-500/35 font-bold text-xs text-center transition-colors">
+                            Chat WhatsApp
+                        </a>
+                        ${isAdmin ? `
+                            <button onclick="openPartnerModal('${p.id}')" class="p-2.5 rounded-xl bg-void-800 text-amber-300"><i data-lucide="edit-3" class="w-4 h-4"></i></button>
+                            <button onclick="deletePartner('${p.id}')" class="p-2.5 rounded-xl bg-void-800 text-rose-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function openPartnerModal(id = '') {
+            document.getElementById('partnerForm').reset();
+            document.getElementById('prtId').value = id;
+            if (id) {
+                const p = storeData.partners.find(x => x.id === id);
+                document.getElementById('partnerModalTitle').textContent = 'Edit Partner Resmi';
+                document.getElementById('prtName').value = p.name;
+                document.getElementById('prtRole').value = p.role;
+                document.getElementById('prtWa').value = p.wa;
+            } else {
+                document.getElementById('partnerModalTitle').textContent = 'Tambah Partner Resmi';
+            }
+            openModal('partnerModal');
+        }
+
+        document.getElementById('partnerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('prtId').value;
+            const payload = {
+                id: id || 'p' + Date.now(),
+                name: document.getElementById('prtName').value.trim(),
+                role: document.getElementById('prtRole').value.trim(),
+                wa: document.getElementById('prtWa').value.replace(/\D/g, '')
+            };
+            if (id) {
+                const i = storeData.partners.findIndex(x => x.id === id);
+                storeData.partners[i] = payload;
+            } else {
+                storeData.partners.push(payload);
+            }
+            saveData();
+            renderPartners();
+            closeModal('partnerModal');
+            showToast('Partner resmi tersimpan!');
+        });
+
+        function deletePartner(id) {
+            storeData.partners = storeData.partners.filter(x => x.id !== id);
+            saveData();
+            renderPartners();
+            showToast('Partner dihapus.');
+        }
+
+        // ================= RIPPER / BLACKLIST =================
+        function renderRippers() {
+            const q = document.getElementById('ripperSearch').value.toLowerCase();
+            const visible = storeData.rippers.filter(r => {
+                if (!isAdmin && r.status !== 'TERVERIFIKASI PENIPU') return false;
+                return r.alias.toLowerCase().includes(q) || r.number.toLowerCase().includes(q) || r.chrono.toLowerCase().includes(q);
+            });
+
+            const container = document.getElementById('rippersList');
+            const empty = document.getElementById('rippersEmpty');
+            if (!visible.length) {
+                container.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            container.innerHTML = visible.map(r => {
+                const verified = r.status === 'TERVERIFIKASI PENIPU';
+                return `
+                    <div class="glass-card rounded-2xl p-5 border ${verified ? 'border-rose-500/35' : 'border-amber-500/35'} space-y-3">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <h4 class="font-bold text-white text-sm sm:text-base">${escapeHtml(r.alias)}</h4>
+                                <p class="text-xs font-mono text-rose-300 mt-0.5">${escapeHtml(r.number)}</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase ${verified ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40' : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'}">
+                                ${r.status}
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(r.chrono)}</p>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/5 text-xs text-slate-400">
+                            <span>Kerugian: <strong class="text-white">${formatRp(r.loss)}</strong> • Pelapor: ${escapeHtml(r.reporter)}</span>
+                            <div class="flex items-center gap-2">
+                                ${r.proof ? `<button onclick="openProof('${r.id}')" class="px-3 py-1 rounded-lg bg-void-800 hover:bg-void-700 text-limitless-cyan font-semibold">Lihat Bukti</button>` : ''}
+                                ${isAdmin ? `
+                                    ${!verified ? `<button onclick="verifyRipper('${r.id}')" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-semibold">Verifikasi</button>` : ''}
+                                    <button onclick="deleteRipper('${r.id}')" class="p-1.5 rounded-lg bg-void-800 text-rose-400"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function openProof(id) {
+            const r = storeData.rippers.find(x => x.id === id);
+            if (!r || !r.proof) return;
+            document.getElementById('proofModalImg').src = r.proof;
+            openModal('proofModal');
+        }
+
+        function verifyRipper(id) {
+            const r = storeData.rippers.find(x => x.id === id);
+            if (r) r.status = 'TERVERIFIKASI PENIPU';
+            saveData();
+            renderRippers();
+            showToast('Laporan diverifikasi & tampil di Blacklist publik!');
+        }
+
+        function deleteRipper(id) {
+            storeData.rippers = storeData.rippers.filter(x => x.id !== id);
+            saveData();
+            renderRippers();
+            showToast('Laporan ripper dihapus.');
+        }
+
+        document.getElementById('ripperSearch').addEventListener('input', renderRippers);
+
+        document.getElementById('ripperForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const file = document.getElementById('ripperFile').files[0];
+            const submitReport = (proofData) => {
+                storeData.rippers.unshift({
+                    id: 'r' + Date.now(),
+                    reporter: document.getElementById('repName').value.trim(),
+                    reporterContact: document.getElementById('repContact').value.trim(),
+                    alias: document.getElementById('ripperAlias').value.trim(),
+                    number: document.getElementById('ripperNumber').value.trim(),
+                    loss: Number(document.getElementById('ripperLoss').value || 0),
+                    chrono: document.getElementById('ripperChrono').value.trim(),
+                    proof: proofData || document.getElementById('ripperProofUrl').value.trim(),
+                    status: 'DALAM PENINJAUAN',
+                    date: new Date().toISOString().slice(0, 10)
+                });
+                saveData();
+                document.getElementById('ripperForm').reset();
+                renderRippers();
+                showToast('Laporan terkirim! Menunggu verifikasi Admin.');
+            };
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = () => submitReport(reader.result);
+                reader.readAsDataURL(file);
+            } else {
+                submitReport('');
+            }
+        });
+
+        // ================= TESTIMONIALS =================
+        function renderTestimonials() {
+            document.getElementById('testiGrid').innerHTML = storeData.testimonials.map(t => `
+                <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-0.5 text-amber-400">
+                                ${Array(Number(t.rating || 5)).fill('<i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>').join('')}
+                            </div>
+                            ${isAdmin ? `
+                                <div class="flex gap-1">
+                                    <button onclick="openTestiModal('${t.id}')" class="p-1 text-amber-300"><i data-lucide="edit-3" class="w-3.5 h-3.5"></i></button>
+                                    <button onclick="deleteTesti('${t.id}')" class="p-1 text-rose-400"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                                </div>
+                            ` : ''}
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed">"${escapeHtml(t.comment)}"</p>
+                    </div>
+                    <div class="pt-3 border-t border-white/5 flex items-center justify-between">
+                        <span class="font-bold text-white text-sm">${escapeHtml(t.name)}</span>
+                        <span class="text-[11px] font-semibold text-limitless-cyan">${escapeHtml(t.tx)}</span>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function openTestiModal(id = '') {
+            document.getElementById('testiForm').reset();
+            document.getElementById('tstId').value = id;
+            if (id) {
+                const t = storeData.testimonials.find(x => x.id === id);
+                document.getElementById('testiModalTitle').textContent = 'Edit Testimoni';
+                document.getElementById('tstName').value = t.name;
+                document.getElementById('tstRating').value = t.rating;
+                document.getElementById('tstTx').value = t.tx;
+                document.getElementById('tstComment').value = t.comment;
+            } else {
+                document.getElementById('testiModalTitle').textContent = 'Tambah Testimoni';
+            }
+            openModal('testiModal');
+        }
+
+        document.getElementById('testiForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('tstId').value;
+            const payload = {
+                id: id || 't' + Date.now(),
+                name: document.getElementById('tstName').value.trim(),
+                rating: Number(document.getElementById('tstRating').value),
+                tx: document.getElementById('tstTx').value.trim(),
+                comment: document.getElementById('tstComment').value.trim()
+            };
+            if (id) {
+                const i = storeData.testimonials.findIndex(x => x.id === id);
+                storeData.testimonials[i] = payload;
+            } else {
+                storeData.testimonials.unshift(payload);
+            }
+            saveData();
+            renderTestimonials();
+            closeModal('testiModal');
+            showToast('Testimoni tersimpan!');
+        });
+
+        function deleteTesti(id) {
+            storeData.testimonials = storeData.testimonials.filter(x => x.id !== id);
+            saveData();
+            renderTestimonials();
+            showToast('Testimoni dihapus.');
+        }
+
+        // ================= PAYMENT & QRIS =================
+        function renderPayments() {
+            document.getElementById('qrisImageDisplay').src = storeData.qris.image || DEFAULT_QRIS_SVG;
+            document.getElementById('qrisOwnerName').textContent = storeData.qris.name || 'PRINCE FELIX STORE';
+
+            document.getElementById('paymentList').innerHTML = storeData.payments.map(p => `
+                <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4">
+                    <div class="min-w-0">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-limitless-purple/20 text-purple-200 text-[10px] font-bold uppercase mb-1">${escapeHtml(p.provider)}</span>
+                        <p class="font-display font-bold text-white text-base sm:text-lg tracking-wide truncate">${escapeHtml(p.number)}</p>
+                        <p class="text-xs text-slate-400">a/n ${escapeHtml(p.holder)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="copyText('${escapeHtml(p.number)}', 'Nomor ${escapeHtml(p.provider)}')"
+                            class="px-4 py-2.5 rounded-xl bg-void-800 hover:bg-limitless-cyan hover:text-void-950 border border-limitless-cyan/30 text-limitless-cyan font-bold text-xs flex items-center gap-1.5 transition-colors">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin
+                        </button>
+                        ${isAdmin ? `
+                            <button onclick="openPaymentModal('${p.id}')" title="Edit Metode" class="p-2.5 rounded-xl bg-void-800 hover:bg-void-700 text-amber-300"><i data-lucide="edit-3" class="w-4 h-4"></i></button>
+                            <button onclick="deletePayment('${p.id}')" title="Hapus Metode" class="p-2.5 rounded-xl bg-void-800 hover:bg-rose-500/20 text-rose-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function resetPaymentForm() {
+            document.getElementById('addPaymentForm').reset();
+            document.getElementById('payEditId').value = '';
+            document.getElementById('payFormTitle').textContent = 'Tambah E-Wallet / Rekening';
+            document.getElementById('paySubmitBtn').textContent = 'Tambah Metode';
+            document.getElementById('payCancelEditBtn').classList.add('hidden');
+        }
+
+        function openPaymentModal(id = '') {
+            document.getElementById('qrisNameInput').value = storeData.qris.name;
+            resetPaymentForm();
+            if (id) {
+                const p = storeData.payments.find(x => x.id === id);
+                if (p) {
+                    document.getElementById('payEditId').value = p.id;
+                    document.getElementById('payProvider').value = p.provider;
+                    document.getElementById('payNumber').value = p.number;
+                    document.getElementById('payHolder').value = p.holder;
+                    document.getElementById('payFormTitle').textContent = 'Edit E-Wallet / Rekening';
+                    document.getElementById('paySubmitBtn').textContent = 'Simpan Perubahan';
+                    document.getElementById('payCancelEditBtn').classList.remove('hidden');
+                }
+            }
+            openModal('paymentModal');
+        }
+
+        function saveQrisSettings() {
+            const name = document.getElementById('qrisNameInput').value.trim();
+            if (name) storeData.qris.name = name;
+            const file = document.getElementById('qrisFileInput').files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    storeData.qris.image = reader.result;
+                    saveData();
+                    renderPayments();
+                    showToast('QRIS berhasil diperbarui!');
+                };
+                reader.readAsDataURL(file);
+            } else {
+                saveData();
+                renderPayments();
+                showToast('Nama merchant QRIS diperbarui!');
+            }
+        }
+
+        document.getElementById('addPaymentForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('payEditId').value;
+            const payload = {
+                id: editId || 'pay' + Date.now(),
+                provider: document.getElementById('payProvider').value.trim(),
+                number: document.getElementById('payNumber').value.trim(),
+                holder: document.getElementById('payHolder').value.trim()
+            };
+            if (editId) {
+                const idx = storeData.payments.findIndex(x => x.id === editId);
+                if (idx !== -1) storeData.payments[idx] = payload;
+                showToast('Metode pembayaran berhasil diperbarui!');
+            } else {
+                storeData.payments.push(payload);
+                showToast('Metode pembayaran ditambahkan!');
+            }
+            saveData();
+            renderPayments();
+            resetPaymentForm();
+            if (editId) closeModal('paymentModal');
+        });
+
+        function deletePayment(id) {
+            storeData.payments = storeData.payments.filter(x => x.id !== id);
+            saveData();
+            renderPayments();
+            showToast('Metode pembayaran dihapus.');
+        }
+
+        // ================= SOCIAL MEDIA =================
+        function normalizeUrl(url) {
+            const u = String(url || '').trim();
+            if (!u) return '#';
+            if (/^https?:\/\//i.test(u)) return u;
+            return 'https://' + u;
+        }
+
+        function getSocialColorClasses(color) {
+            const map = {
+                cyan: 'from-cyan-500/20 to-blue-600/20 border-cyan-400/30 text-cyan-300',
+                purple: 'from-purple-500/20 to-indigo-600/20 border-purple-400/30 text-purple-300',
+                pink: 'from-pink-500/20 to-rose-500/20 border-pink-400/30 text-pink-300',
+                emerald: 'from-emerald-500/20 to-teal-600/20 border-emerald-400/30 text-emerald-300',
+                rose: 'from-rose-500/20 to-red-600/20 border-rose-400/30 text-rose-300',
+                sky: 'from-sky-500/20 to-blue-500/20 border-sky-400/30 text-sky-300'
+            };
+            return map[color] || map.cyan;
+        }
+
+        function getSocialIconName(type) {
+            const t = String(type || '').toLowerCase();
+            if (t.includes('instagram')) return 'instagram';
+            if (t.includes('youtube')) return 'youtube';
+            if (t.includes('whatsapp') || t.includes('wa')) return 'message-circle';
+            if (t.includes('telegram')) return 'send';
+            return 'external-link';
+        }
+
+        function renderSocials() {
+            document.getElementById('socialGrid').innerHTML = storeData.socials.map(s => {
+                const safeUrl = normalizeUrl(s.url);
+                const colorCls = getSocialColorClasses(s.color);
+                const iconName = getSocialIconName(s.type || s.name);
+                return `
+                    <div class="glass-card glass-card-hover rounded-2xl p-4 flex items-center justify-between gap-3">
+                        <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 min-w-0 flex-1 group">
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${colorCls} border flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                                <i data-lucide="${iconName}" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <h3 class="font-bold text-white text-sm truncate group-hover:text-limitless-cyan transition-colors">${escapeHtml(s.name)}</h3>
+                                    ${s.type ? `<span class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-white/5 text-[9px] font-bold text-slate-400 uppercase shrink-0">${escapeHtml(s.type)}</span>` : ''}
+                                </div>
+                                <p class="text-xs text-limitless-sky truncate">${escapeHtml(s.handle)}</p>
+                                ${s.desc ? `<p class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(s.desc)}</p>` : ''}
+                            </div>
+                        </a>
+                        ${isAdmin ? `
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button onclick="openSocialModal('${s.id}')" title="Edit Sosmed" class="p-2 rounded-xl bg-void-800 hover:bg-void-700 text-amber-300"><i data-lucide="edit-3" class="w-4 h-4"></i></button>
+                                <button onclick="deleteSocial('${s.id}')" title="Hapus Sosmed" class="p-2 rounded-xl bg-void-800 hover:bg-rose-500/20 text-rose-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            </div>
+                        ` : `
+                            <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="p-2 rounded-xl bg-void-900 text-slate-400 hover:text-limitless-cyan shrink-0" title="Buka Link">
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                        `}
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function openSocialModal(id = '') {
+            document.getElementById('socialForm').reset();
+            document.getElementById('socId').value = id;
+            if (id) {
+                const s = storeData.socials.find(x => x.id === id);
+                if (!s) return;
+                document.getElementById('socialModalTitle').textContent = 'Edit Sosial Media';
+                document.getElementById('socType').value = s.type || 'Lainnya';
+                document.getElementById('socName').value = s.name || '';
+                document.getElementById('socHandle').value = s.handle || '';
+                document.getElementById('socUrl').value = s.url || '';
+                document.getElementById('socDesc').value = s.desc || '';
+                document.getElementById('socColor').value = s.color || 'cyan';
+            } else {
+                document.getElementById('socialModalTitle').textContent = 'Tambah Sosial Media';
+                document.getElementById('socType').value = 'Instagram';
+                document.getElementById('socColor').value = 'cyan';
+            }
+            openModal('socialModal');
+        }
+
+        document.getElementById('socialForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('socId').value;
+            const payload = {
+                id: id || 'soc' + Date.now(),
+                type: document.getElementById('socType').value,
+                name: document.getElementById('socName').value.trim(),
+                handle: document.getElementById('socHandle').value.trim(),
+                url: normalizeUrl(document.getElementById('socUrl').value),
+                desc: document.getElementById('socDesc').value.trim(),
+                color: document.getElementById('socColor').value
+            };
+            if (id) {
+                const idx = storeData.socials.findIndex(x => x.id === id);
+                if (idx !== -1) storeData.socials[idx] = payload;
+                showToast('Sosial media berhasil diperbarui!');
+            } else {
+                storeData.socials.push(payload);
+                showToast('Sosial media ditambahkan!');
+            }
+            saveData();
+            renderSocials();
+            closeModal('socialModal');
+        });
+
+        function deleteSocial(id) {
+            storeData.socials = storeData.socials.filter(x => x.id !== id);
+            saveData();
+            renderSocials();
+            showToast('Sosial media dihapus.');
+        }
+
+        // ================= MOBILE MENU =================
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        // ================= LIMITLESS PARTICLE CANVAS =================
+        function initVoidCanvas() {
+            const canvas = document.getElementById('voidCanvas');
+            const ctx = canvas.getContext('2d');
+            let w, h, particles = [];
+
+            function resize() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            for (let i = 0; i < 42; i++) {
+                particles.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    r: Math.random() * 2.2 + 0.6,
+                    vx: (Math.random() - 0.5) * 0.25,
+                    vy: (Math.random() - 0.5) * 0.25,
+                    color: Math.random() > 0.35 ? 'rgba(0, 212, 255, ' : 'rgba(168, 85, 247, ',
+                    alpha: Math.random() * 0.55 + 0.15
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0) p.x = w;
+                    if (p.x > w) p.x = 0;
+                    if (p.y < 0) p.y = h;
+                    if (p.y > h) p.y = 0;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color + p.alpha + ')';
+                    ctx.fill();
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        // ================= INITIALIZE =================
+        function renderAll() {
+            updateStats();
+            updateDpAlertBadge();
+            renderAccountFilters();
+            renderAccounts();
+            updateDpCalc();
+            setServiceTab(activeServiceTab);
+            renderPartners();
+            renderRippers();
+            renderTestimonials();
+            renderPayments();
+            renderSocials();
+            lucide.createIcons();
+        }
+
+        window.onload = function () {
+            initVoidCanvas();
+            renderAll();
+        };
+    </script>
+</body>
+</html>
